@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>İngilizce Kursum — 9 Ayda A1'den B2'ye</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="İngilizce">
+<meta name="theme-color" content="#0E6E6D">
+<meta name="description" content="Disleksi dostu İngilizce kursu — 9 ayda A1'den B2'ye: konuşma, dinleme, gramer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root{
+    --paper:#FAF3E3; --card:#FFFDF6; --ink:#2A2A33; --soft:#5C5A52;
+    --teal:#0E6E6D; --amber:#B4560F; --line:#E3D9C2;
+    --ok:#2E7D46; --bad:#B3372E; --lock:#9A968B;
+    --s1:#B3372E; --s2:#0E6E6D; --s3:#5B33B8;
+    --fs:1rem; --ls:0em; --ws:0em; --lh:1.7;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{font-size:17px;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Verdana, sans-serif;
+    font-size:var(--fs); letter-spacing:var(--ls); word-spacing:var(--ws);
+    line-height:var(--lh); padding-bottom:5.5rem;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:0 1rem;}
+  button{font-family:inherit; letter-spacing:inherit; cursor:pointer;}
+
+  header{background:var(--teal); color:#fff; padding:1rem 0 .9rem; border-bottom:5px solid var(--amber); position:sticky; top:0; z-index:20;}
+  header .wrap{display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;}
+  header h1{font-size:1.15em; line-height:1.3; margin-right:auto;}
+  .hbtn{background:#fff; color:var(--teal); border:0; border-radius:999px; padding:.35rem .8rem; font-size:.9em; font-weight:800;}
+  .hbtn[aria-pressed="true"]{background:var(--amber); color:#fff;}
+
+  .banner{background:#FFF3E2; border:2px solid var(--amber); border-radius:12px; padding:.7rem .9rem; margin-top:1rem; font-size:.92em; display:none;}
+
+  /* ---- Harita ---- */
+  .stats{display:flex; gap:.6rem; margin-top:1.1rem; flex-wrap:wrap;}
+  .stat{background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:.55rem .9rem; font-size:.9em;}
+  .stat b{color:var(--teal); font-size:1.15em;}
+  .lvl{margin-top:1.6rem;}
+  .lvlhead{display:flex; align-items:center; gap:.6rem;}
+  .lvlbadge{background:var(--teal); color:#fff; font-weight:800; border-radius:8px; padding:.15rem .7rem; font-size:1em;}
+  .lvlhead span{color:var(--soft); font-size:.9em;}
+  .units{display:grid; gap:.6rem; margin-top:.7rem;}
+  .ucard{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:.8rem .95rem; display:flex; align-items:center; gap:.8rem; text-align:left; width:100%; font-size:1em;}
+  .ucard .st{font-size:1.5em; width:2rem; text-align:center; flex:none;}
+  .ucard .tt{flex:1;}
+  .ucard .tt b{display:block; line-height:1.4;}
+  .ucard .tt small{color:var(--soft);}
+  .ucard.done{border-color:var(--ok);}
+  .ucard.locked{opacity:.55;}
+  .ucard.next{border-color:var(--amber); border-width:2.5px;}
+
+  /* ---- Bölüm ortak ---- */
+  .topbar{display:flex; align-items:center; gap:.7rem; margin-top:1.1rem; flex-wrap:wrap;}
+  .back{background:var(--card); border:1.5px solid var(--line); border-radius:999px; padding:.4rem 1rem; font-weight:800; color:var(--teal); font-size:.95em;}
+  .weektag{background:var(--amber); color:#fff; border-radius:6px; padding:.1rem .6rem; font-size:.8em; font-weight:800;}
+  h2.utitle{color:var(--teal); font-size:1.35em; line-height:1.35; margin-top:.5rem;}
+  .sec{margin-top:1.6rem;}
+  .sec > h3{color:var(--amber); font-size:1.05em; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.7rem;}
+
+  /* ---- Kelime kartları ---- */
+  .vgrid{display:grid; gap:.7rem;}
+  @media(min-width:560px){.vgrid{grid-template-columns:1fr 1fr;}}
+  .vcard{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:.85rem .95rem;}
+  .vtop{display:flex; align-items:center; gap:.7rem;}
+  .vemoji{font-size:2.1em; line-height:1; flex:none;}
+  .ven{font-size:1.25em; font-weight:800;}
+  .vpron{margin-top:.1rem; font-weight:800; font-size:.95em;}
+  .p0{color:var(--s1);} .p1{color:var(--s2);} .p2{color:var(--s3);}
+  .vtr{color:var(--soft); font-weight:700; margin-top:.15rem;}
+  .vex{border-top:1.5px dashed var(--line); margin-top:.55rem; padding-top:.5rem; font-size:.93em;}
+  .vex i{display:block; color:var(--soft); font-style:normal; font-size:.92em;}
+  .say{background:var(--teal); color:#fff; border:0; border-radius:999px; padding:.3rem .7rem; font-size:.95em; margin-left:auto; flex:none;}
+  .say2{background:#EAF2F2; color:var(--teal); border:1.5px solid var(--teal); border-radius:999px; padding:.15rem .6rem; font-size:.85em; font-weight:800; margin-top:.35rem;}
+
+  /* ---- Konu anlatımı ---- */
+  .gbox{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:1rem 1.1rem;}
+  .gbox p{margin-bottom:.7rem; max-width:58ch;}
+  .gbox p:last-child{margin-bottom:0;}
+  .gex{background:#F3EDDD; border-radius:10px; padding:.6rem .8rem; margin-top:.6rem; display:flex; align-items:flex-start; gap:.6rem;}
+  .gex div{flex:1;}
+  .gex b{display:block;}
+  .gex i{color:var(--soft); font-style:normal; font-size:.92em;}
+  code{background:#F3EDDD; border-radius:6px; padding:.05rem .4rem; font-family:inherit; font-weight:800; color:var(--amber);}
+
+  /* ---- Sesli okuma ---- */
+  .rbox{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:1rem 1.1rem;}
+  .rbox h4{font-size:1.1em; margin-bottom:.5rem;}
+  .rctrl{display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.8rem;}
+  .rbtn{background:var(--teal); color:#fff; border:0; border-radius:999px; padding:.45rem 1rem; font-weight:800; font-size:.95em;}
+  .rbtn.alt{background:#fff; color:var(--teal); border:1.5px solid var(--teal);}
+  .sent{padding:.45rem .6rem; border-radius:10px; margin-bottom:.25rem; display:flex; gap:.55rem; align-items:flex-start;}
+  .sent.reading{background:#FFE9C7; outline:2px solid var(--amber);}
+  .sent.focus{background:#FFF3D6; outline:2px solid var(--amber);}
+  #passage.focusmode .sent:not(.focus):not(.reading){opacity:.32;}
+  .sent .s-say{background:none; border:0; font-size:1.05em; flex:none; padding:.05rem;}
+  .sent .en{font-size:1.05em; line-height:1.65;}
+  .sent .tr{display:none; color:var(--soft); font-size:.9em;}
+  .show-tr .sent .tr{display:block;}
+  .rtip{margin-top:.7rem; font-size:.88em; color:var(--soft); border-top:1.5px dashed var(--line); padding-top:.6rem;}
+
+  /* ---- Test butonları ---- */
+  .tests{display:grid; gap:.7rem; margin-top:.3rem;}
+  @media(min-width:560px){.tests{grid-template-columns:1fr 1fr;}}
+  .tbtn{border:2.5px solid var(--teal); background:var(--card); border-radius:14px; padding:1rem; text-align:left; font-size:1em;}
+  .tbtn.hard{border-color:var(--amber);}
+  .tbtn b{display:block; font-size:1.15em; color:var(--teal);}
+  .tbtn.hard b{color:var(--amber);}
+  .tbtn small{color:var(--soft);}
+
+  /* ---- Quiz ---- */
+  .qhead{display:flex; align-items:center; gap:.7rem; margin-top:1.1rem;}
+  .qprog{flex:1; height:12px; background:var(--line); border-radius:999px; overflow:hidden;}
+  .qprog i{display:block; height:100%; background:var(--teal); width:0;}
+  .qnum{font-weight:800; color:var(--soft); font-size:.9em;}
+  .qcard{background:var(--card); border:2px solid var(--line); border-radius:16px; padding:1.2rem 1.1rem; margin-top:1rem;}
+  .qq{font-size:1.15em; font-weight:800; line-height:1.55;}
+  .qbig{font-size:2.6em; text-align:center; margin:.4rem 0; line-height:1.2;}
+  .opts{display:grid; gap:.6rem; margin-top:1rem;}
+  .opt{background:#fff; border:2px solid var(--line); border-radius:12px; padding:.8rem .9rem; font-size:1.05em; text-align:left; font-weight:700;}
+  .opt.right{border-color:var(--ok); background:#EAF4EC;}
+  .opt.wrong{border-color:var(--bad); background:#F9E9E7;}
+  .opt:disabled{cursor:default;}
+  .fb{margin-top:.9rem; font-weight:800; display:none;}
+  .fb.ok{color:var(--ok); display:block;}
+  .fb.bad{color:var(--bad); display:block;}
+  .next{display:none; margin-top:.9rem; width:100%; background:var(--teal); color:#fff; border:0; border-radius:12px; padding:.85rem; font-size:1.05em; font-weight:800;}
+  .spellin{width:100%; margin-top:1rem; font-size:1.3em; padding:.7rem .8rem; border:2px solid var(--teal); border-radius:12px; background:#fff; font-family:inherit; letter-spacing:.08em;}
+  .count{font-size:.9em; color:var(--soft); font-weight:800; margin-top:.5rem;}
+
+  /* ---- Sonuç ---- */
+  .result{background:var(--card); border:2.5px solid var(--teal); border-radius:16px; padding:1.4rem 1.2rem; margin-top:1.4rem; text-align:center;}
+  .result.fail{border-color:var(--bad);}
+  .rscore{font-size:2.4em; font-weight:800; color:var(--teal);}
+  .result.fail .rscore{color:var(--bad);}
+  .result p{margin-top:.5rem;}
+  .result .next{display:block;}
+  .result .alt2{margin-top:.6rem; width:100%; background:#fff; color:var(--teal); border:2px solid var(--teal); border-radius:12px; padding:.8rem; font-weight:800; font-size:1em;}
+
+  /* ---- Tekrar ---- */
+  .rvcard{background:var(--card); border:2px solid var(--amber); border-radius:14px; padding:.9rem 1rem; margin-bottom:.7rem; display:flex; align-items:center; gap:.8rem; width:100%; text-align:left; font-size:1em;}
+  .rvcard b{display:block;}
+  .rvcard small{color:var(--soft);}
+  .empty{background:var(--card); border:1.5px dashed var(--line); border-radius:14px; padding:1.3rem; text-align:center; color:var(--soft); margin-top:1rem;}
+
+  /* ---- Alt menü ---- */
+  nav{position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:2px solid var(--line); display:flex; z-index:30; padding-bottom:env(safe-area-inset-bottom);}
+  nav button{flex:1; background:none; border:0; padding:.6rem 0 .8rem; font-size:.85em; font-weight:800; color:var(--soft); position:relative;}
+  nav button.on{color:var(--teal);}
+  nav button .ico{display:block; font-size:1.4em;}
+  .badge{position:absolute; top:.3rem; right:26%; background:var(--bad); color:#fff; border-radius:999px; min-width:1.35rem; height:1.35rem; font-size:.75em; display:none; align-items:center; justify-content:center; padding:0 .3rem;}
+  .badge.show{display:flex;}
+
+  .note{border-radius:14px; padding:1rem 1.1rem; margin-top:1rem; border:2px solid var(--amber); background:#FFF3E2; font-size:.95em;}
+  .note h4{color:var(--amber); text-transform:uppercase; letter-spacing:.05em; font-size:.95em; margin-bottom:.3rem;}
+
+  /* ---- Cümle renk kodu ---- */
+  .oz{color:#2D5FC4; font-weight:800;} .fi{color:#B3372E; font-weight:800;} .ne{color:#2E7D46; font-weight:800;}
+
+  /* ---- Konuşma Kapısı ---- */
+  .prbig{font-size:1.45em; font-weight:800; line-height:1.6; margin-top:.5rem;}
+  .prtr{color:var(--soft); margin-top:.3rem;}
+  .mic{display:block; width:100%; background:var(--amber); color:#fff; border:0; border-radius:14px; padding:1.05rem; font-size:1.15em; font-weight:800; margin-top:.9rem;}
+  .mic:disabled{opacity:.5;}
+  .scorebar{height:14px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:.7rem;}
+  .scorebar i{display:block; height:100%; background:var(--ok); width:0;}
+  .heard{margin-top:.5rem; font-size:.92em; color:var(--soft);}
+  .ptip{margin-top:.7rem; font-size:.9em; background:#FFF3E2; border:1.5px solid var(--amber); border-radius:10px; padding:.55rem .7rem;}
+  .linkbtn{background:none; border:0; color:var(--soft); text-decoration:underline; font-size:.88em; margin-top:.9rem; display:block;}
+
+  /* ---- Kelime dizme (order) ---- */
+  .chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem;}
+  .chp{background:#fff; border:2px solid var(--teal); color:var(--teal); border-radius:999px; padding:.45rem .85rem; font-weight:800; font-size:1em;}
+  .chp:disabled{opacity:.3;}
+  .built{min-height:3.3rem; border:2px dashed var(--line); border-radius:12px; padding:.5rem; margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.45rem; background:#fff; align-items:center;}
+  .bw{background:var(--teal); color:#fff; border-radius:8px; padding:.3rem .65rem; font-weight:800;}
+
+  /* ---- Zor cümleler ---- */
+  .hitem{background:var(--card); border:2px solid var(--line); border-radius:14px; padding:.85rem 1rem; margin-bottom:.6rem; width:100%; text-align:left; display:flex; gap:.7rem; align-items:center; font-size:1em;}
+  .hitem.hred{border-color:var(--bad); background:#FBEFEE;}
+  .hitem b{display:block;} .hitem small{color:var(--soft);}
+  .rem{width:100%; background:#FBEFEE; border:2px solid var(--bad); color:var(--bad); border-radius:12px; padding:.7rem .9rem; font-weight:800; margin-top:1rem; text-align:left; font-size:.95em;}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>İngilizce Kursum</h1>
+    <button class="hbtn" onclick="fontStep(-1)">A−</button>
+    <button class="hbtn" onclick="fontStep(1)">A+</button>
+    <button class="hbtn" id="lsBtn" aria-pressed="false" onclick="toggleLS()">Aa↔</button>
+    <button class="hbtn" id="slowBtn" aria-pressed="false" onclick="toggleSlow()">🐢 Yavaş ses</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="banner" id="storeWarn">⚠️ Tarayıcın kaydetmeye izin vermiyor: ilerlemen sadece bu oturumda tutulur. Dosyayı Safari'de açarsan veya GitHub Pages'e yüklersen ilerlemen kalıcı olur.</div>
+  <div id="view"></div>
+</main>
+
+<nav>
+  <button id="nav-map" class="on" onclick="go('map')"><span class="ico">🗺️</span>Harita</button>
+  <button id="nav-rev" onclick="go('rev')"><span class="ico">🔁</span>Tekrar<span class="badge" id="revBadge"></span></button>
+  <button id="nav-info" onclick="go('info')"><span class="ico">ℹ️</span>Rehber</button>
+</nav>
+
+<script>
+/* =====================================================
+   VERİ — 24 ünite, 4 seviye (A1, A2, B1, B2)
+   v: [ingilizce, türkçe, emoji, telaffuz(· ile heceli), örnek, örnek TR]
+   g: {t: başlık, p: [açıklama paragrafları], e: [[EN, TR], ...]}
+   r: {t: okuma başlığı, s: [[EN cümle, TR], ...]}
+   q: [[soru, [seçenekler], doğru_indeks], ...]  (zor test)
+   ===================================================== */
+var DATA = [
+/* ============ A1 ============ */
+{w:1, l:"A1", t:"Selamlaşma ve İlk Sesler",
+ v:[
+  ["hello","merhaba","👋","he·lou","Hello! How are you?","Merhaba! Nasılsın?"],
+  ["goodbye","hoşça kal","🚪","gud·bay","Goodbye! See you tomorrow.","Hoşça kal! Yarın görüşürüz."],
+  ["please","lütfen","🙏","pli:z","One coffee, please.","Bir kahve, lütfen."],
+  ["thank you","teşekkür ederim","💐","tenk·yu","Thank you very much!","Çok teşekkür ederim!"],
+  ["yes","evet","✅","yes","Yes, I am ready.","Evet, hazırım."],
+  ["no","hayır","❌","nou","No, thank you.","Hayır, teşekkürler."],
+  ["sorry","özür dilerim","😔","so·ri","Sorry, I am late.","Özür dilerim, geç kaldım."],
+  ["morning","sabah","🌅","mo:r·ning","Good morning, everyone!","Herkese günaydın!"]
+ ],
+ g:{t:"İngilizcenin sesleri ve selamlaşma",
+  p:["En önemli kural: İngilizce, yazıldığı gibi OKUNMAZ. 26 harf var ama yaklaşık 44 ses var. Bu yüzden bu kursta her kelimenin yanında Türkçe okunuşu renkli hecelerle yazılı — kelimeyi önce KULAĞINLA öğren, yazılışı sonra gelir.",
+     "Selamlaşma günün saatine göre değişir: sabah <code>Good morning</code>, öğleden sonra <code>Good afternoon</code>, akşam <code>Good evening</code>. Dikkat: <code>Good night</code> selamlaşma değil, yatarken söylenen 'iyi geceler'dir."],
+  e:[["Good morning!","Günaydın! (sabah)"],
+     ["Good afternoon!","İyi günler! (öğleden sonra)"],
+     ["Good evening!","İyi akşamlar! (akşam buluşunca)"],
+     ["Good night!","İyi geceler! (ayrılırken / yatarken)"]]},
+ r:{t:"At the Store Door",
+  s:[["Good morning!","Günaydın!"],
+     ["Hello, welcome to our store.","Merhaba, mağazamıza hoş geldiniz."],
+     ["Thank you very much.","Çok teşekkür ederim."],
+     ["Goodbye, have a nice day!","Hoşça kalın, iyi günler!"]]},
+ q:[["Sabah saat 09:00'da müşteriye ne dersin?",["Good night","Good morning","Goodbye"],1],
+    ["'Özür dilerim, geç kaldım' hangisi?",["Sorry, I am late.","Thank you, I am late.","Please, I am late."],0],
+    ["Akşam 20:00'de bir arkadaşınla BULUŞUNCA ne dersin?",["Good night!","Good evening!","Good morning!"],1],
+    ["Kibarca bir şey isterken hangi kelime eklenir?",["sorry","yes","please"],2]]},
+
+{w:2, l:"A1", t:"To Be (am / is / are) ve Kendini Tanıtma",
+ v:[
+  ["name","isim","📛","neym","My name is Ali.","Benim adım Ali."],
+  ["job","iş, meslek","💼","cob","I like my job.","İşimi seviyorum."],
+  ["student","öğrenci","🎓","styu:·dınt","She is a student.","O bir öğrenci."],
+  ["country","ülke","🌍","kan·tri","Turkey is my country.","Türkiye benim ülkem."],
+  ["city","şehir","🏙️","si·ti","Istanbul is a big city.","İstanbul büyük bir şehir."],
+  ["happy","mutlu","😊","he·pi","I am happy today.","Bugün mutluyum."],
+  ["tired","yorgun","🥱","ta·yırd","He is tired.","O yorgun."],
+  ["married","evli","💍","me·rid","They are married.","Onlar evli."]
+ ],
+ g:{t:"am / is / are — İngilizcenin bel kemiği",
+  p:["Türkçedeki '-im, -sin, -dir' eklerinin karşılığı üç küçük kelimedir: <code>I am</code> (ben ...im), <code>he / she / it is</code> (o ...dir), <code>you / we / they are</code> (sen, biz, onlar).",
+     "Konuşurken kısaltılır: <code>I am = I'm</code>, <code>he is = he's</code>, <code>you are = you're</code>. Kulağın kısa hâle alışsın — herkes böyle konuşur.",
+     "Soru yaparken yer değiştirir: You are happy → <code>Are you happy?</code> Olumsuz için <code>not</code> eklenir: I am not tired."],
+  e:[["I am from Istanbul.","İstanbulluyum."],
+     ["She is my sister.","O benim kız kardeşim."],
+     ["We are tired today.","Bugün yorgunuz."],
+     ["Are you married? — No, I am not.","Evli misin? — Hayır, değilim."]]},
+ r:{t:"Nice to Meet You",
+  s:[["Hello, my name is Kerem.","Merhaba, benim adım Kerem."],
+     ["I am from Turkey.","Türkiyeliyim."],
+     ["I am thirty-nine years old.","Otuz dokuz yaşındayım."],
+     ["I am happy to meet you.","Tanıştığımıza memnun oldum."]]},
+ q:[["Boşluğu doldur: I ___ from Ankara.",["is","am","are"],1],
+    ["Boşluğu doldur: She ___ a student.",["is","am","are"],0],
+    ["'Onlar yorgun' nasıl söylenir?",["They is tired.","They are tired.","They am tired."],1],
+    ["'Mutlu musun?' sorusu hangisi?",["You are happy?","Are you happy?","Is you happy?"],1]]},
+
+{d:1, l:"A1", t:"Cümle Makinesi 1: Özne + Fiil + Nesne",
+ v:[
+  ["want","istemek","🙋","wont","I want a big coffee.","Büyük bir kahve istiyorum."],
+  ["like","sevmek, beğenmek","❤️","layk","I like this song.","Bu şarkıyı seviyorum."],
+  ["see","görmek","👁️","si:","I see the sea.","Denizi görüyorum."],
+  ["know","bilmek","🧠","nou","I know the answer.","Cevabı biliyorum."],
+  ["open","açmak","🔓","ou·pın","We open the store at ten.","Mağazayı onda açarız."],
+  ["close","kapatmak","🔒","klouz","They close the doors at nine.","Kapıları dokuzda kapatırlar."],
+  ["buy","satın almak","🛒","bay","People buy bread every day.","İnsanlar her gün ekmek alır."],
+  ["sell","satmak","🏷️","sel","We sell jackets and shirts.","Ceket ve gömlek satarız."]
+ ],
+ g:{t:"İngilizce cümlenin iskeleti: KİM + NE YAPTI + NEYİ",
+  p:["Türkçe fiili cümlenin SONUNA saklar: 'Ben elmayı <b>yedim</b>.' İngilizce tam tersini yapar — fiil özneden HEMEN SONRA gelir, nesne sona kalır: <span class='oz'>I</span> <span class='fi'>ate</span> <span class='ne'>the apple</span>. Bu kursun renk kodu hep aynı: <span class='oz'>mavi = Özne (kim?)</span>, <span class='fi'>kırmızı = Fiil (ne yapıyor?)</span>, <span class='ne'>yeşil = Nesne (neyi?)</span>.",
+     "İkinci büyük fark: Türkçe özneyi gizleyebilir ('Geliyorum'), İngilizce ASLA gizlemez. Her cümle bir özneyle başlamak zorundadır: <span class='oz'>I</span> <span class='fi'>am coming</span>. Özne yoksa cümle yok.",
+     "Cümle kurarken kafanda üç kutuyu SIRAYLA doldur: <span class='oz'>KİM</span> → <span class='fi'>NE YAPIYOR</span> → <span class='ne'>NEYİ</span>. Örnek: <span class='oz'>We</span> <span class='fi'>sell</span> <span class='ne'>shoes</span>. Türkçeden çevirme, kutuları doldur."],
+  e:[["I want a coffee.","(Ben) bir kahve istiyorum."],
+     ["We sell shoes.","(Biz) ayakkabı satarız."],
+     ["She knows the answer.","(O) cevabı bilir."],
+     ["They open the store.","(Onlar) mağazayı açar."]]},
+ r:{t:"The Simple Machine",
+  s:[["I like my job.","İşimi severim."],
+     ["We open the store and sell nice things.","Mağazayı açar ve güzel şeyler satarız."],
+     ["People see the shop and buy a shirt.","İnsanlar dükkânı görür ve bir gömlek alır."],
+     ["At night, we close the doors.","Geceleri kapıları kapatırız."]]},
+ q:[["Türkçesi: 'Ben denizi görüyorum.' Doğru İngilizce diziliş hangisi?",["I the sea see.","I see the sea.","See I the sea."],1],
+    ["İngilizce cümlede fiil nerede durur?",["Cümlenin sonunda","Özneden hemen sonra","Nesneden sonra"],1],
+    ["Hangisi DOĞRU dizilişte?",["Want I a coffee.","I a coffee want.","I want a coffee."],2],
+    ["Türkçeden farklı olarak İngilizcede ne ASLA atlanmaz?",["Nesne","Özne","Sıfat"],1]]},
+
+{w:3, l:"A1", t:"Sayılar, Günler ve This / That",
+ v:[
+  ["number","sayı","🔢","nam·bır","My number is five.","Benim numaram beş."],
+  ["day","gün","📅","dey","Monday is the first day.","Pazartesi ilk gündür."],
+  ["week","hafta","🗓️","wi:k","See you next week.","Gelecek hafta görüşürüz."],
+  ["today","bugün","☀️","tu·dey","Today is Friday.","Bugün cuma."],
+  ["tomorrow","yarın","⏭️","tu·mo·rou","Tomorrow is Saturday.","Yarın cumartesi."],
+  ["month","ay (takvim)","🌙","mant","July is a hot month.","Temmuz sıcak bir aydır."],
+  ["year","yıl","🎆","yiır","This year is important.","Bu yıl önemli."],
+  ["time","zaman, saat","⏰","taym","What time is it?","Saat kaç?"]
+ ],
+ g:{t:"Sayı tuzağı: 13 mü, 30 mu?",
+  p:["Disleksili öğrencilerin en çok karıştırdığı çift: <code>thirteen (13)</code> ve <code>thirty (30)</code>. Sır vurguda: 13-19 arası sayılarda vurgu SONDA ve uzundur: tör-Tİ:N. Onluklarda (30, 40, 50) vurgu BAŞTA ve kısadır: TÖR-ti. Kulağını buna göre eğit: 14/40 (fourteen/forty), 15/50 (fifteen/fifty) aynı mantık.",
+     "<code>This</code> = bu (yakındaki), <code>that</code> = şu/o (uzaktaki). This is my phone. That is your bag."],
+  e:[["thirteen (13) → tör·Tİ:N","vurgu sonda, uzun"],
+     ["thirty (30) → TÖR·ti","vurgu başta, kısa"],
+     ["This is my phone.","Bu benim telefonum."],
+     ["That is your bag.","Şu senin çantan."]]},
+ r:{t:"My Week",
+  s:[["Today is Monday.","Bugün pazartesi."],
+     ["I work five days a week.","Haftada beş gün çalışırım."],
+     ["Saturday and Sunday are my free days.","Cumartesi ve pazar boş günlerim."],
+     ["Tomorrow is a new day.","Yarın yeni bir gün."]]},
+ q:[["Hangisi 13'tür (vurgu sonda, uzun)?",["thirty","thirteen","three"],1],
+    ["Hangisi 50'dir (vurgu başta, kısa)?",["fifteen","five","fifty"],2],
+    ["Elindeki telefonu gösterirken: '___ is my phone.'",["That","This","There"],1],
+    ["'Yarın cumartesi' hangisi?",["Today is Saturday.","Tomorrow is Saturday.","This is Saturday."],1]]},
+
+{w:4, l:"A1", t:"Aile ve Sahiplik (my / your / have got)",
+ v:[
+  ["mother","anne","👩","ma·dır","My mother is at home.","Annem evde."],
+  ["father","baba","👨","fa:·dır","His father is a driver.","Onun babası şoför."],
+  ["brother","erkek kardeş","👦","bra·dır","I have got one brother.","Bir erkek kardeşim var."],
+  ["sister","kız kardeş","👧","sis·tır","Her sister is a nurse.","Onun kız kardeşi hemşire."],
+  ["family","aile","👨‍👩‍👧‍👦","fe·mı·li","My family is big.","Ailem kalabalık."],
+  ["child","çocuk","🧒","çayld","The child is happy.","Çocuk mutlu."],
+  ["wife","eş (kadın)","👰","wayf","His wife is a teacher.","Onun eşi öğretmen."],
+  ["friend","arkadaş","🤝","frend","You are my best friend.","Sen benim en iyi arkadaşımsın."]
+ ],
+ g:{t:"Sahiplik: my, your, his, her + have got",
+  p:["Türkçede '-im, -in' ekleriyle yaptığımızı İngilizce kelimenin ÖNÜNE koyar: <code>my</code> (benim), <code>your</code> (senin), <code>his</code> (onun - erkek), <code>her</code> (onun - kadın), <code>our</code> (bizim), <code>their</code> (onların).",
+     "'Bir şeyim var' demek için <code>have got</code>: I have got two brothers. He/she için <code>has got</code>: She has got a car. Dikkat: his = onun (erkek), her = onun (kadın) — karıştırma, kişinin cinsiyetine bak."],
+  e:[["My family is from Izmir.","Ailem İzmirli."],
+     ["Her name is Ayşe.","Onun (kadın) adı Ayşe."],
+     ["His car is new.","Onun (erkek) arabası yeni."],
+     ["I have got two children.","İki çocuğum var."]]},
+ r:{t:"My Family",
+  s:[["This is my family.","Bu benim ailem."],
+     ["My wife is a teacher.","Eşim öğretmen."],
+     ["We have got two children.","İki çocuğumuz var."],
+     ["Our home is small but happy.","Evimiz küçük ama mutlu."]]},
+ q:[["Ali'nin arabası: '___ car is new.' (Ali = erkek)",["Her","His","My"],1],
+    ["Boşluğu doldur: She ___ got a sister.",["have","is","has"],2],
+    ["'Bizim evimiz' hangisi?",["their home","our home","your home"],1],
+    ["'İki çocuğum var' hangisi?",["I have got two children.","I am two children.","My two children is."],0]]},
+
+{w:5, l:"A1", t:"Geniş Zaman: Her Gün Ne Yaparım?",
+ v:[
+  ["wake up","uyanmak","⏰","weyk·ap","I wake up at seven.","Yedide uyanırım."],
+  ["work","çalışmak","🏢","wörk","I work in a store.","Bir mağazada çalışırım."],
+  ["eat","yemek yemek","🍽️","i:t","We eat lunch at noon.","Öğlen yemek yeriz."],
+  ["drink","içmek","☕","drink","She drinks tea every day.","O her gün çay içer."],
+  ["go","gitmek","🚶","gou","I go home at six.","Altıda eve giderim."],
+  ["come","gelmek","👈","kam","He comes to work by bus.","İşe otobüsle gelir."],
+  ["watch","izlemek","📺","woç","They watch TV at night.","Geceleri televizyon izlerler."],
+  ["sleep","uyumak","😴","sli:p","I sleep seven hours.","Yedi saat uyurum."]
+ ],
+ g:{t:"Simple Present — geniş zaman ve sihirli -s",
+  p:["Her gün / genelde yaptığın şeyler için fiil olduğu gibi kullanılır: <code>I work</code>, <code>you eat</code>, <code>we go</code>.",
+     "TEK KURAL: <code>he / she / it</code> ile fiile <code>-s</code> gelir: He work<b>s</b>, she drink<b>s</b>, it open<b>s</b>. Bu -s İngilizcenin en çok unutulan harfidir — sen sesli okurken kelime SONLARINI yuvarladığın için buna özel dikkat: örneklerde -s'yi abartarak, uzatarak söyle: 'workssss'.",
+     "Olumsuz: <code>don't</code> (I don't work) / he-she-it için <code>doesn't</code> (She doesn't drink coffee). Soru: <code>Do you...?</code> / <code>Does she...?</code>"],
+  e:[["I work every day.","Her gün çalışırım."],
+     ["She works on Saturdays.","O cumartesileri çalışır. (-s'ye dikkat!)"],
+     ["He doesn't drink coffee.","O kahve içmez."],
+     ["Do you watch TV at night?","Geceleri TV izler misin?"]]},
+ r:{t:"My Day",
+  s:[["I wake up at seven o'clock.","Saat yedide uyanırım."],
+     ["I drink one coffee and go to work.","Bir kahve içer ve işe giderim."],
+     ["My work finishes at six.","İşim altıda biter."],
+     ["At night, I watch TV and sleep.","Geceleri TV izler ve uyurum."]]},
+ q:[["Boşluğu doldur: She ___ in a store.",["work","works","working"],1],
+    ["'O kahve içmez' hangisi?",["He don't drink coffee.","He doesn't drink coffee.","He doesn't drinks coffee."],1],
+    ["Soru yap: '___ you work on Sundays?'",["Does","Are","Do"],2],
+    ["Hangisi DOĞRU?",["I works every day.","He watch TV.","She sleeps early."],2]]},
+
+{w:6, l:"A1", t:"Yiyecekler, There is / There are ve Can",
+ v:[
+  ["bread","ekmek","🍞","bred","There is bread on the table.","Masada ekmek var."],
+  ["water","su","💧","wo:·tır","Can I have some water?","Biraz su alabilir miyim?"],
+  ["coffee","kahve","☕","ko·fi","Two coffees, please.","İki kahve, lütfen."],
+  ["apple","elma","🍎","e·pıl","I eat an apple every day.","Her gün bir elma yerim."],
+  ["chicken","tavuk","🍗","çi·kın","The chicken is very good.","Tavuk çok güzel."],
+  ["rice","pirinç, pilav","🍚","rays","We eat rice with chicken.","Tavukla pilav yeriz."],
+  ["milk","süt","🥛","milk","There is no milk at home.","Evde süt yok."],
+  ["menu","menü","📋","men·yu","Can I see the menu?","Menüyü görebilir miyim?"]
+ ],
+ g:{t:"There is / There are + Can",
+  p:["'Var' demek için: tekilde <code>There is</code> (There is a problem), çoğulda <code>There are</code> (There are two stores). 'Yok' için: There is <b>no</b> milk.",
+     "<code>Can</code> iki işe yarar: 1) Yetenek: I can swim (yüzebilirim). 2) Kibar istek: <code>Can I have...?</code> (alabilir miyim?) — restoranda, mağazada, her yerde kurtarıcı kalıp."],
+  e:[["There is a pharmacy near here.","Yakında bir eczane var."],
+     ["There are many people in the store.","Mağazada çok insan var."],
+     ["Can I have the menu, please?","Menüyü alabilir miyim, lütfen?"],
+     ["I can speak a little English.","Biraz İngilizce konuşabilirim."]]},
+ r:{t:"At the Restaurant",
+  s:[["Good evening! Can I see the menu?","İyi akşamlar! Menüyü görebilir miyim?"],
+     ["Is there chicken with rice?","Pilavlı tavuk var mı?"],
+     ["Yes, and there is fresh bread too.","Evet, taze ekmek de var."],
+     ["Great! And some water, please.","Harika! Biraz da su, lütfen."]]},
+ q:[["Boşluğu doldur: ___ two apples on the table.",["There is","There are","They is"],1],
+    ["Kibarca su istemek: '___ some water, please?'",["Can I have","I can have","Have I can"],0],
+    ["'Evde süt yok' hangisi?",["There is no milk at home.","There are no milk at home.","No milk is there home."],0],
+    ["'Biraz İngilizce konuşabilirim' hangisi?",["I speak can a little English.","I can speak a little English.","Can I speak a little English."],1]]},
+/* ============ A2 ============ */
+{w:7, l:"A2", t:"Şimdiki Zaman ve Alışveriş",
+ v:[
+  ["shirt","gömlek","👔","şört","This shirt is nice.","Bu gömlek güzel."],
+  ["trousers","pantolon","👖","trau·zırs","The trousers are too long.","Pantolon fazla uzun."],
+  ["shoes","ayakkabı","👟","şu:z","I am looking for shoes.","Ayakkabı bakıyorum."],
+  ["jacket","ceket, mont","🧥","ce·kit","She is wearing a black jacket.","Siyah bir ceket giyiyor."],
+  ["size","beden, boyut","📏","sayz","What size are you?","Kaç bedensiniz?"],
+  ["price","fiyat","💰","prays","The price is on the label.","Fiyat etikette."],
+  ["cheap","ucuz","🏷️","çi:p","This one is cheaper.","Bu daha ucuz."],
+  ["expensive","pahalı","💎","iks·pen·siv","That bag is very expensive.","O çanta çok pahalı."]
+ ],
+ g:{t:"Present Continuous: ŞU AN olan işler",
+  p:["Şu anda, konuşma ânında olan işler için: <code>am / is / are + fiil-ing</code>. I am working (şu an çalışıyorum), she is waiting (şu an bekliyor).",
+     "Geniş zamanla farkı net: <code>I work in a store</code> = genelde/her gün. <code>I am working now</code> = tam şu anda. Türkçede ikisi de '-yor' olabildiği için karışır — anahtar soru: 'her zaman mı, şu an mı?'",
+     "Mağaza cümlesi olarak altın kalıp: <code>I am looking for...</code> (... arıyorum / bakıyorum)."],
+  e:[["I am looking for a white shirt.","Beyaz bir gömlek arıyorum."],
+     ["She is trying on the jacket.","Ceketi deniyor."],
+     ["We are waiting for the manager.","Müdürü bekliyoruz."],
+     ["He works here, but he is not working today.","Burada çalışır ama bugün çalışmıyor."]]},
+ r:{t:"In the Shop",
+  s:[["Hello, I am looking for a jacket.","Merhaba, bir ceket bakıyorum."],
+     ["What size are you?","Kaç bedensiniz?"],
+     ["Medium. How much is this one?","Medium. Bu ne kadar?"],
+     ["It is forty euros. The fitting room is there.","Kırk euro. Deneme kabini orada."]]},
+ q:[["Şu an olan iş: 'She ___ the jacket now.'",["tries on","is trying on","try on"],1],
+    ["'Ayakkabı arıyorum' hangisi?",["I look for shoes.","I am looking for shoes.","I looking shoes."],1],
+    ["Hangi cümle HER ZAMAN anlamı taşır?",["I am working now.","I work in a store.","I am looking for a shirt."],1],
+    ["'Bu çok pahalı' hangisi?",["This is very cheap.","This is very expensive.","This is very price."],1]]},
+
+{w:8, l:"A2", t:"Geçmiş Zaman: Dün Ne Oldu?",
+ v:[
+  ["yesterday","dün","⏪","yes·tır·dey","Yesterday was Sunday.","Dün pazardı."],
+  ["last","geçen, son","🔙","la:st","Last week was busy.","Geçen hafta yoğundu."],
+  ["weekend","hafta sonu","🎉","wi:k·end","The weekend was great.","Hafta sonu harikaydı."],
+  ["visited","ziyaret etti","🏡","vi·zi·tid","We visited my mother.","Annemi ziyaret ettik."],
+  ["stayed","kaldı","🛏️","steyd","I stayed at home.","Evde kaldım."],
+  ["played","oynadı","⚽","pleyd","The children played outside.","Çocuklar dışarıda oynadı."],
+  ["walked","yürüdü","🚶","wo:kt","We walked by the sea.","Deniz kenarında yürüdük."],
+  ["cleaned","temizledi","🧹","kli:nd","I cleaned the house.","Evi temizledim."]
+ ],
+ g:{t:"was / were + düzenli fiillerde -ed",
+  p:["'To be'nin geçmişi: <code>I / he / she / it was</code>, <code>you / we / they were</code>. Yesterday was Sunday. They were tired.",
+     "Diğer fiillerde geçmiş için sona <code>-ed</code> gelir: visit → visited, play → played, clean → cleaned.",
+     "Telaffuz ipucu (senin için önemli): -ed çoğu zaman ayrı hece DEĞİLDİR. walked = 'wo:kt' (tek hece!), stayed = 'steyd'. Sadece t/d ile bitenlerde 'id' diye okunur: visited = 'vi-zi-tid'. Sesli okurken -ed'yi yutma ama fazladan hece de ekleme."],
+  e:[["Yesterday was a long day.","Dün uzun bir gündü."],
+     ["We were at the store all day.","Bütün gün mağazadaydık."],
+     ["I visited my family last weekend.","Geçen hafta sonu ailemi ziyaret ettim."],
+     ["She walked to work yesterday.","Dün işe yürüdü."]]},
+ r:{t:"My Weekend",
+  s:[["Last weekend was very nice.","Geçen hafta sonu çok güzeldi."],
+     ["On Saturday, I cleaned the house.","Cumartesi evi temizledim."],
+     ["Then we visited my brother.","Sonra kardeşimi ziyaret ettik."],
+     ["On Sunday, I stayed at home and rested.","Pazar evde kaldım ve dinlendim."]]},
+ q:[["Boşluğu doldur: Yesterday ___ Monday.",["were","was","is"],1],
+    ["Boşluğu doldur: They ___ very tired last night.",["was","is","were"],2],
+    ["'walked' nasıl okunur?",["wo:k-ed (iki hece)","wo:kt (tek hece)","wol-ked"],1],
+    ["'Geçen hafta annemi ziyaret ettim' hangisi?",["I visit my mother last week.","I visited my mother last week.","I am visiting my mother last week."],1]]},
+
+{w:9, l:"A2", t:"Düzensiz Fiiller: Hikâye Anlatma",
+ v:[
+  ["went","gitti (go)","➡️","went","I went to Izmir.","İzmir'e gittim."],
+  ["saw","gördü (see)","👀","so:","We saw an old friend.","Eski bir arkadaş gördük."],
+  ["bought","satın aldı (buy)","🛍️","bo:t","She bought new shoes.","Yeni ayakkabı aldı."],
+  ["ate","yedi (eat)","🍽️","eyt","We ate fish by the sea.","Deniz kenarında balık yedik."],
+  ["came","geldi (come)","👋","keym","He came home late.","Eve geç geldi."],
+  ["took","aldı, götürdü (take)","📸","tuk","I took many photos.","Çok fotoğraf çektim."],
+  ["made","yaptı (make)","🛠️","meyd","My mother made dinner.","Annem akşam yemeği yaptı."],
+  ["found","buldu (find)","🔍","faund","I found my keys.","Anahtarlarımı buldum."]
+ ],
+ g:{t:"Düzensiz fiiller: ezber değil, hikâye",
+  p:["İngilizcenin en sık 50 fiili kurala uymaz: go → went, see → saw, buy → bought. Bunları LİSTE olarak ezberleme — disleksili hafıza listeyi sevmez.",
+     "Bunun yerine HİKÂYE yöntemi: fiilleri kendi gününün hikâyesine göm. 'I went to work, I saw a customer, she bought a jacket, then I ate lunch.' Kendi hikâyeni her gün 1 dakika sesli anlat — fiiller mekâna ve olaya yapışır, senin görsel hafızan bunu listeden 10 kat iyi tutar.",
+     "Olumsuz ve soruda fiil YALIN hâle döner: I didn't <b>go</b> (didn't went ❌). Did you <b>see</b>...? (Did you saw ❌)"],
+  e:[["I went to the bazaar and bought fruit.","Pazara gittim ve meyve aldım."],
+     ["We saw a great film last night.","Dün gece harika bir film gördük."],
+     ["I didn't go to work yesterday.","Dün işe gitmedim."],
+     ["Did you take photos? — Yes, I took many.","Fotoğraf çektin mi? — Evet, çok çektim."]]},
+ r:{t:"A Day in Izmir",
+  s:[["Last month, I went to Izmir.","Geçen ay İzmir'e gittim."],
+     ["I saw the sea and took many photos.","Denizi gördüm ve çok fotoğraf çektim."],
+     ["We ate fish and I bought a small gift.","Balık yedik ve küçük bir hediye aldım."],
+     ["I came home happy and tired.","Eve mutlu ve yorgun döndüm."]]},
+ q:[["'go' fiilinin geçmişi hangisi?",["goed","went","gone to"],1],
+    ["Hangisi DOĞRU?",["I didn't went to work.","I didn't go to work.","I didn't goes to work."],1],
+    ["'Yeni ayakkabı aldı' hangisi?",["She buyed new shoes.","She bought new shoes.","She buys new shoes yesterday."],1],
+    ["Soru yap: '___ you see the film?'",["Did","Do","Was"],0]]},
+
+{d:1, l:"A2", t:"Cümle Makinesi 2: Sıfat ve Zarf Nereye Gelir?",
+ v:[
+  ["always","her zaman","♾️","o:l·weyz","I always drink tea in the morning.","Sabahları her zaman çay içerim."],
+  ["usually","genellikle","🔁","yu:·ju·ı·li","We usually finish at eight.","Genellikle sekizde bitiririz."],
+  ["sometimes","bazen","🎲","sam·taymz","Sometimes I walk to work.","Bazen işe yürürüm."],
+  ["often","sık sık","📈","o·fın","She often calls her mother.","Annesini sık sık arar."],
+  ["quickly","hızlıca","🏃","kwik·li","He finished the job quickly.","İşi hızlıca bitirdi."],
+  ["slowly","yavaşça","🐢","slou·li","Please speak slowly.","Lütfen yavaş konuşun."],
+  ["carefully","dikkatlice","🧐","keır·fı·li","Read the label carefully.","Etiketi dikkatlice oku."],
+  ["early","erken","🌄","ör·li","I wake up early on Mondays.","Pazartesileri erken kalkarım."]
+ ],
+ g:{t:"Sıfatın ve zarfın adresi bellidir",
+  p:["İyi haber: sıfat, İngilizcede de İSİMDEN ÖNCE gelir — Türkçeyle aynı: a <span class='ne'>red</span> car = kırmızı bir araba. Ama 'to be' varsa sıfat sona gidebilir: The car <span class='fi'>is</span> <span class='ne'>red</span>.",
+     "Sıklık zarflarının (always, usually, often, sometimes) adresi kesindir: ana fiilden <b>ÖNCE</b>, 'to be'den <b>SONRA</b>. <span class='oz'>I</span> <b>always</b> <span class='fi'>drink</span> tea — ama — <span class='oz'>I</span> <span class='fi'>am</span> <b>always</b> tired. Görsel kural: <i>be'nin arkasına yapış, fiilin önüne otur.</i>",
+     "Cümle sonu sıralaması Türkçenin TERSİDİR: İngilizce sona NASIL + NEREDE + NE ZAMAN koyar: I worked <b>quickly</b> <b>at the store</b> <b>yesterday</b>. Türkçe aynı bilgiyi başa alır: '<b>Dün mağazada hızlıca</b> çalıştım.' Çeviri yaparken bu paketi komple sona taşı."],
+  e:[["I always check the list.","Listeyi her zaman kontrol ederim."],
+     ["She is usually at the store.","O genellikle mağazadadır."],
+     ["He speaks slowly and clearly.","Yavaş ve net konuşur."],
+     ["We worked hard at the store yesterday.","Dün mağazada çok çalıştık."]]},
+ r:{t:"Every Morning",
+  s:[["I usually wake up early.","Genellikle erken uyanırım."],
+     ["I always drink a small coffee first.","Önce her zaman küçük bir kahve içerim."],
+     ["Then I walk quickly to the bus stop.","Sonra durağa hızlıca yürürüm."],
+     ["Sometimes I read the news slowly on the bus.","Bazen otobüste haberleri yavaş yavaş okurum."]]},
+ q:[["'always' zarfı nereye gelir? Hangisi DOĞRU?",["I drink always tea.","I always drink tea.","Always drink I tea."],1],
+    ["'to be' ile: hangisi DOĞRU?",["She always is tired.","She is always tired.","Always she is tired."],1],
+    ["Cümle sonunda yer mi zaman mı önce gelir? 'I worked ___.'",["yesterday at the store","at the store yesterday","at yesterday the store"],1],
+    ["Sıfatın yeri: hangisi DOĞRU?",["a car red","a red car","red a car"],1]]},
+
+{w:10, l:"A2", t:"Karşılaştırma: Daha Büyük, En İyi",
+ v:[
+  ["big","büyük","🐘","big","Istanbul is a big city.","İstanbul büyük bir şehir."],
+  ["small","küçük","🐭","smo:l","Our store is small.","Mağazamız küçük."],
+  ["busy","yoğun, kalabalık","🏃","bi·zi","Saturdays are very busy.","Cumartesileri çok yoğundur."],
+  ["quiet","sakin, sessiz","🤫","kwa·yıt","This street is quiet.","Bu sokak sakin."],
+  ["crowded","kalabalık","👥","krau·did","The mall is crowded today.","AVM bugün kalabalık."],
+  ["modern","modern","🏢","mo·dırn","It is a modern building.","Modern bir bina."],
+  ["old","eski, yaşlı","🏛️","ould","The old bazaar is beautiful.","Eski çarşı çok güzel."],
+  ["beautiful","güzel","🌸","byu:·ti·fıl","What a beautiful view!","Ne güzel bir manzara!"]
+ ],
+ g:{t:"-er / -est ve more / most",
+  p:["KISA sıfatlar (1-2 hece): 'daha' için <code>-er</code>, 'en' için <code>the -est</code>. big → bigger → the biggest. old → older → the oldest.",
+     "UZUN sıfatlar (3+ hece): başına <code>more</code> / <code>the most</code>. beautiful → more beautiful → the most beautiful. Kural görsel: kelime kısa → kuyruk ekle; kelime uzun → öne yardımcı koy.",
+     "Karşılaştırırken <code>than</code> (=-den): Istanbul is bigger <b>than</b> Ankara. İki istisna ezberlik: good → better → the best, bad → worse → the worst."],
+  e:[["This jacket is cheaper than that one.","Bu ceket şundan daha ucuz."],
+     ["Saturday is busier than Monday.","Cumartesi pazartesiden daha yoğundur."],
+     ["It is the most beautiful city in Turkey.","Türkiye'nin en güzel şehri."],
+     ["This is the best coffee in town.","Bu, şehirdeki en iyi kahve."]]},
+ r:{t:"Two Cities",
+  s:[["Istanbul is bigger than Izmir.","İstanbul, İzmir'den daha büyüktür."],
+     ["It is also more crowded and more expensive.","Ayrıca daha kalabalık ve daha pahalıdır."],
+     ["But Izmir is quieter and the sea is closer.","Ama İzmir daha sakindir ve deniz daha yakındır."],
+     ["For me, it is the most beautiful city.","Bana göre en güzel şehir orasıdır."]]},
+ q:[["Boşluğu doldur: This shirt is ___ than that one.",["cheaper","more cheap","cheapest"],0],
+    ["Boşluğu doldur: It is the ___ building in the city.",["moderner","most modern","more modern"],1],
+    ["'good' sıfatının 'en iyi' hâli?",["the goodest","the better","the best"],2],
+    ["Hangisi DOĞRU?",["Saturday is busier than Monday.","Saturday is more busy that Monday.","Saturday is busiest than Monday."],0]]},
+
+{w:11, l:"A2", t:"Gelecek Planları: going to / will",
+ v:[
+  ["plan","plan","🗒️","plen","What is your plan for summer?","Yaz için planın ne?"],
+  ["trip","gezi, yolculuk","🧳","trip","We are going to make a trip.","Bir gezi yapacağız."],
+  ["holiday","tatil","🏖️","ho·li·dey","My holiday starts in July.","Tatilim temmuzda başlıyor."],
+  ["ticket","bilet","🎫","ti·kit","I bought the tickets online.","Biletleri internetten aldım."],
+  ["hotel","otel","🏨","hou·tel","The hotel is near the beach.","Otel plaja yakın."],
+  ["meeting","toplantı","👥","mi:·ting","The meeting is at ten.","Toplantı onda."],
+  ["soon","yakında","⏳","su:n","See you soon!","Yakında görüşürüz!"],
+  ["maybe","belki","🤔","mey·bi","Maybe we will go by car.","Belki arabayla gideriz."]
+ ],
+ g:{t:"going to (planlı) / will (anlık, tahmin)",
+  p:["Önceden PLANLADIĞIN işler: <code>am/is/are going to + fiil</code>. I am going to visit my family in August (biletler alınmış, plan yapılmış).",
+     "O AN karar verdiğin ya da tahmin ettiğin işler: <code>will</code>. Telefon çalıyor → 'I will answer it!' Tahmin: 'It will rain tomorrow, maybe.'",
+     "Pratik ayrım: kanıtı/planı varsa going to, kafadan söylüyorsan will. İkisini karıştırsan da anlaşılırsın — korkma, konuş."],
+  e:[["We are going to stay at a small hotel.","Küçük bir otelde kalacağız."],
+     ["I am going to buy the tickets tomorrow.","Biletleri yarın alacağım."],
+     ["Don't worry, I will help you.","Merak etme, sana yardım ederim."],
+     ["Maybe it will be crowded in August.","Ağustosta belki kalabalık olur."]]},
+ r:{t:"Summer Plan",
+  s:[["This summer, we are going to travel to Bodrum.","Bu yaz Bodrum'a seyahat edeceğiz."],
+     ["We are going to stay for one week.","Bir hafta kalacağız."],
+     ["I bought the tickets, but not the hotel yet.","Biletleri aldım ama oteli henüz almadım."],
+     ["Maybe we will choose a place near the sea.","Belki denize yakın bir yer seçeriz."]]},
+ q:[["Plan yapılmış: 'We ___ visit my family in August.'",["will","are going to","going"],1],
+    ["Telefon çalıyor, o an karar: 'I ___ answer it!'",["am going to","will","going to"],1],
+    ["'Belki arabayla gideriz' hangisi?",["Maybe we will go by car.","Maybe we are go by car.","We maybe going by car."],0],
+    ["Hangisi DOĞRU?",["I going to buy a ticket.","I am going to buy a ticket.","I will to buy a ticket."],1]]},
+
+{w:12, l:"A2", t:"İş Yerinde: must / have to",
+ v:[
+  ["store","mağaza","🏬","sto:r","Our store opens at ten.","Mağazamız onda açılır."],
+  ["customer","müşteri","🛒","kas·tı·mır","The customer is always first.","Müşteri her zaman önceliklidir."],
+  ["manager","müdür, yönetici","👔","me·nı·cır","The manager is in a meeting.","Müdür toplantıda."],
+  ["staff","personel","🧑‍🤝‍🧑","sta:f","Our staff is very friendly.","Personelimiz çok güler yüzlü."],
+  ["shift","vardiya","🕐","şift","My shift starts at nine.","Vardiyam dokuzda başlar."],
+  ["report","rapor","📊","ri·po:rt","I must finish the report.","Raporu bitirmeliyim."],
+  ["send","göndermek","📤","send","Please send the list today.","Listeyi bugün gönder lütfen."],
+  ["finish","bitirmek","🏁","fi·niş","We finish at eight on Saturdays.","Cumartesileri sekizde bitiririz."]
+ ],
+ g:{t:"must / have to / don't have to",
+  p:["Zorunluluk için iki yol: <code>must</code> (içten gelen/kural: I must finish this report) ve <code>have to</code> (dıştan gelen zorunluluk: I have to work on Saturdays). Günlük konuşmada have to daha sık.",
+     "DİKKAT — anlam tuzağı: <code>don't have to</code> = zorunda DEĞİLSİN (yapmasan da olur). <code>mustn't</code> = YASAK (sakın yapma). İkisi zıt gibi davranır: You don't have to come early (erken gelmek zorunda değilsin) ≠ You mustn't be late (geç kalmak yasak)."],
+  e:[["I have to open the store at nine.","Mağazayı dokuzda açmak zorundayım."],
+     ["She must send the report today.","Raporu bugün göndermeli."],
+     ["You don't have to work on Sunday.","Pazar çalışmak zorunda değilsin."],
+     ["Staff mustn't use phones at the till.","Personel kasada telefon kullanamaz (yasak)."]]},
+ r:{t:"A Busy Shift",
+  s:[["My shift starts at nine in the morning.","Vardiyam sabah dokuzda başlar."],
+     ["First, I have to check the new products.","Önce yeni ürünleri kontrol etmek zorundayım."],
+     ["At noon, the store gets crowded with customers.","Öğlen mağaza müşterilerle kalabalıklaşır."],
+     ["Before I finish, I must send a short report to the manager.","Bitirmeden önce müdüre kısa bir rapor göndermeliyim."]]},
+ q:[["'Cumartesi çalışmak zorundayım' hangisi?",["I have to work on Saturdays.","I don't have to work on Saturdays.","I mustn't work on Saturdays."],0],
+    ["'Yapmasan da olur' anlamı hangisinde?",["You mustn't come.","You don't have to come.","You must come."],1],
+    ["'Geç kalmak YASAK' hangisi?",["You don't have to be late.","You mustn't be late.","You have to be late."],1],
+    ["Boşluğu doldur: She ___ send the report today. (kural/gereklilik)",["must","don't have to","can"],0]]},
+{d:2, l:"A2", t:"A2 Kampı: Dinle, Konuş, Pekiştir",
+ v:[
+  ["again","tekrar, yine","🔁","ı·gen","Can you say it again?","Tekrar söyler misin?"],
+  ["understand","anlamak","💡","an·dır·stend","I don't understand.","Anlamıyorum."],
+  ["mean","anlamına gelmek","❓","mi:n","What does it mean?","Ne anlama geliyor?"],
+  ["slow down","yavaşlamak","🐌","slou·daun","Please slow down a little.","Lütfen biraz yavaşla."],
+  ["voice","ses (insan sesi)","🎙️","voys","Your voice is very clear.","Sesin çok net."],
+  ["practice","pratik yapmak","🏋️","prek·tis","I practice English every day.","Her gün İngilizce pratik yaparım."],
+  ["repeat","tekrarlamak","📢","ri·pi:t","Listen and repeat.","Dinle ve tekrar et."],
+  ["remember","hatırlamak","🧠","ri·mem·bır","I remember your name.","Adını hatırlıyorum."]
+ ],
+ g:{t:"Bu bir konu değil, iki haftalık bir kamp",
+  p:["A2'de öğrendiğin her şey — şimdiki zaman, geçmiş, karşılaştırma, gelecek, must/have to — bu iki haftada KONUŞMAYA dönüşecek. Yeni konu yok; derinlik var. Testte tüm A2 karışık gelir.",
+     "Dinleme sırrı — bağlı konuşma: İngilizler kelimeleri birbirine yapıştırır. 'want to' kulağa <b>wana</b> gibi, 'an apple' <b>ı-ne-pıl</b> gibi gelir. Cümleyi kelime kelime yakalamaya çalışma; ANAHTAR kelimeleri avla: kim, ne, ne zaman. Gerisi kendiliğinden gelir.",
+     "Konuşma sırrı — kurtarıcı cümleler: anlamadığında Türkçeye kaçma, İngilizce iste: <b>Could you repeat that?</b> / <b>Please speak slowly.</b> Bunları kullanmak zayıflık değil, akıcılığın ta kendisidir."],
+  e:[["Sorry, I don't understand.","Pardon, anlamıyorum."],
+     ["Could you repeat that, please?","Tekrar eder misiniz, lütfen?"],
+     ["What does this word mean?","Bu kelime ne anlama geliyor?"],
+     ["Please speak slowly.","Lütfen yavaş konuşun."]]},
+ r:{t:"Camp Rules",
+  s:[["Every day, listen to one small story twice.","Her gün küçük bir hikâyeyi iki kez dinle."],
+     ["Then read it aloud with a clear voice.","Sonra net bir sesle yüksek sesle oku."],
+     ["If you forget a word, say it again slowly.","Bir kelimeyi unutursan tekrar yavaşça söyle."],
+     ["Practice makes your English strong.","Pratik, İngilizceni güçlendirir."]]},
+ q:[["Geçmiş zaman: 'I ___ to Izmir last month.'",["go","went","goes"],1,"Geçmiş Zaman"],
+    ["Karşılaştırma: 'This shirt is ___ than that one.'",["more cheap","cheaper","cheapest"],1,"Karşılaştırma"],
+    ["Plan: 'We ___ visit my family in August.'",["will","are going to","going"],1,"going to / will"],
+    ["Şu an: 'She ___ a customer right now.'",["helps","is helping","helped"],1,"Şimdiki Zaman"]]},
+
+/* ============ B1 ============ */
+{w:13, l:"B1", t:"Present Perfect: Deneyimlerim",
+ v:[
+  ["ever","hiç (soruda)","❓","e·vır","Have you ever been to London?","Hiç Londra'ya gittin mi?"],
+  ["never","hiç, asla","🚫","ne·vır","I have never tried sushi.","Hiç suşi denemedim."],
+  ["already","çoktan, zaten","✔️","o:l·re·di","I have already sent it.","Onu çoktan gönderdim."],
+  ["yet","henüz","⏳","yet","She hasn't arrived yet.","Henüz gelmedi."],
+  ["just","az önce, henüz","🆕","cast","We have just opened.","Az önce açtık."],
+  ["abroad","yurt dışı","✈️","ıb·ro:d","He has worked abroad.","Yurt dışında çalıştı."],
+  ["tried","denedi (try)","🧪","trayd","Have you tried this app?","Bu uygulamayı denedin mi?"],
+  ["experience","deneyim","🎖️","iks·pi·ri·yıns","I have ten years of experience.","On yıllık deneyimim var."]
+ ],
+ g:{t:"have + V3: geçmişle bugünün köprüsü",
+  p:["Present Perfect = <code>have / has + fiilin 3. hâli</code>. Ne zaman olduğu önemli değil, SONUCU bugünü ilgilendiriyor: I have lost my keys (kaybettim → şu an bende yok).",
+     "Deneyim anlatmanın kalıbı: <code>Have you ever...?</code> (Hiç ... yaptın mı?) — <code>I have never...</code> (Hiç ... yapmadım). Have you ever been to Italy?",
+     "Üç küçük kelime cümlenin sinyalidir: <code>just</code> (az önce), <code>already</code> (çoktan), <code>yet</code> (henüz — olumsuz ve soruda, hep SONDA)."],
+  e:[["Have you ever worked abroad?","Hiç yurt dışında çalıştın mı?"],
+     ["I have never been to England.","Hiç İngiltere'ye gitmedim."],
+     ["The cargo has just arrived.","Kargo az önce geldi."],
+     ["I haven't finished the list yet.","Listeyi henüz bitirmedim."]]},
+ r:{t:"My Experience",
+  s:[["I have worked in retail for many years.","Yıllardır perakendede çalışıyorum."],
+     ["I have seen thousands of customers.","Binlerce müşteri gördüm."],
+     ["I have never worked abroad, but I want to try.","Hiç yurt dışında çalışmadım ama denemek istiyorum."],
+     ["That is why I have just started learning English.","İşte bu yüzden İngilizce öğrenmeye yeni başladım."]]},
+ q:[["'Hiç Londra'ya gittin mi?' hangisi?",["Did you ever go London?","Have you ever been to London?","Are you ever in London?"],1],
+    ["Boşluğu doldur: She ___ arrived yet.",["hasn't","doesn't","isn't"],0],
+    ["'Az önce açtık' hangisi?",["We just have opened.","We have just opened.","We are just opening."],1],
+    ["'yet' kelimesi cümlenin neresinde durur?",["Başta","Ortada","Sonda"],2]]},
+
+{w:14, d:2, l:"B1", t:"Present Perfect mi, Past Simple mı?",
+ v:[
+  ["ago","önce (süre + ago)","🕰️","ı·gou","I started two years ago.","İki yıl önce başladım."],
+  ["since","-den beri","📍","sins","I have worked here since 2015.","2015'ten beri burada çalışıyorum."],
+  ["for","süresince, -dır","⏱️","fo:r","We have lived here for ten years.","On yıldır burada yaşıyoruz."],
+  ["recently","son zamanlarda","🆕","ri:·sınt·li","Have you seen him recently?","Onu son zamanlarda gördün mü?"],
+  ["before","daha önce","◀️","bi·fo:r","I have seen this film before.","Bu filmi daha önce gördüm."],
+  ["still","hâlâ","🔄","stil","I still work there.","Hâlâ orada çalışıyorum."],
+  ["twice","iki kez","2️⃣","tways","I have called him twice.","Onu iki kez aradım."],
+  ["once","bir kez; bir zamanlar","1️⃣","wans","We met once, years ago.","Yıllar önce bir kez tanıştık."]
+ ],
+ g:{t:"Zaman belli mi, değil mi?",
+  p:["Altın soru: cümlede NE ZAMAN belli mi? Belliyse (yesterday, last week, in 2015, two days ago) → <code>Past Simple</code>: I saw him yesterday.",
+     "Zaman belirsizse ya da süre bugüne uzanıyorsa → <code>Present Perfect</code>: I have seen him (ne zaman? söylemiyorum). I have worked here since 2015 (hâlâ çalışıyorum).",
+     "İkili anahtar: <code>for</code> + süre (for ten years), <code>since</code> + başlangıç noktası (since 2015, since Monday). <code>ago</code> ise HEP Past Simple ile: two years ago I started."],
+  e:[["I saw that film last week.","O filmi geçen hafta gördüm. (zaman belli)"],
+     ["I have seen that film before.","O filmi daha önce gördüm. (zaman belirsiz)"],
+     ["She has lived here for six months.","Altı aydır burada yaşıyor."],
+     ["He moved to Ankara three years ago.","Üç yıl önce Ankara'ya taşındı."]]},
+ r:{t:"Old Friends",
+  s:[["I have known Murat since high school.","Murat'ı liseden beri tanırım."],
+     ["We worked together for five years.","Beş yıl birlikte çalıştık."],
+     ["He moved to Germany two years ago.","İki yıl önce Almanya'ya taşındı."],
+     ["I haven't seen him since then, but we still talk.","O zamandan beri görmedim ama hâlâ konuşuruz."]]},
+ q:[["Boşluğu doldur: I ___ him yesterday.",["have seen","saw","have saw"],1],
+    ["Boşluğu doldur: She has worked here ___ 2019.",["for","ago","since"],2],
+    ["Boşluğu doldur: We have been friends ___ twenty years.",["for","since","ago"],0],
+    ["Hangisi DOĞRU?",["I have started two years ago.","I started two years ago.","I start two years ago."],1]]},
+
+{w:15, l:"B1", t:"Koşul ve Tavsiye: if + should",
+ v:[
+  ["if","eğer","🔀","if","If it rains, we will stay in.","Yağmur yağarsa içeride kalırız."],
+  ["advice","tavsiye","💡","ıd·vays","Can you give me some advice?","Bana biraz tavsiye verir misin?"],
+  ["should","-meli (tavsiye)","👍","şud","You should sleep more.","Daha çok uyumalısın."],
+  ["problem","sorun","⚠️","prob·lım","There is a problem with the order.","Siparişte bir sorun var."],
+  ["solution","çözüm","🔑","sı·lu:·şın","Every problem has a solution.","Her sorunun bir çözümü vardır."],
+  ["careful","dikkatli","🧐","keır·fıl","Be careful with the glass.","Cama dikkat et."],
+  ["healthy","sağlıklı","🥗","hel·ti","Walking is healthy.","Yürümek sağlıklıdır."],
+  ["stress","stres","😮‍💨","stres","Too much stress is bad.","Fazla stres kötüdür."]
+ ],
+ g:{t:"1. koşul: if + geniş zaman, will",
+  p:["Gerçekleşmesi mümkün durumlar: <code>If + geniş zaman, ... will ...</code> — If you study every day, you will learn fast. Dikkat: if'li tarafta will KULLANILMAZ (If it will rain ❌).",
+     "Tavsiye için <code>should</code>: You should drink more water (içmelisin). Olumsuz: You shouldn't work at night (çalışmamalısın). Should hiç ek almaz, arkasındaki fiil hep yalındır.",
+     "İkisi birlikte süper kalıp: If you feel tired, you should take a break."],
+  e:[["If you practice daily, you will improve.","Her gün pratik yaparsan gelişirsin."],
+     ["If the customer calls, I will answer.","Müşteri ararsa ben cevaplarım."],
+     ["You should take short breaks.","Kısa molalar vermelisin."],
+     ["You shouldn't skip your reviews.","Tekrarlarını atlamamalısın."]]},
+ r:{t:"Good Advice",
+  s:[["If you want to learn English, you should study every day.","İngilizce öğrenmek istiyorsan her gün çalışmalısın."],
+     ["If you study for hours, you will get tired.","Saatlerce çalışırsan yorulursun."],
+     ["So you should work in short blocks.","Bu yüzden kısa bloklar hâlinde çalışmalısın."],
+     ["If you continue, you will see the change.","Devam edersen değişimi göreceksin."]]},
+ q:[["Boşluğu doldur: If it rains, we ___ at home.",["stay will","will stay","are staying"],1],
+    ["Hangisi DOĞRU?",["If you will study, you learn.","If you study, you will learn.","If you studied, you will learn."],1],
+    ["'Daha çok uyumalısın' hangisi?",["You should to sleep more.","You should sleep more.","You should sleeping more."],1],
+    ["Boşluğu doldur: You ___ work at night. (olumsuz tavsiye)",["shouldn't","don't should","should not to"],0]]},
+
+{w:16, l:"B1", t:"Hayaller: 2. Koşul (If I were...)",
+ v:[
+  ["dream","hayal, rüya","💭","dri:m","I have a big dream.","Büyük bir hayalim var."],
+  ["rich","zengin","🤑","riç","If I were rich...","Zengin olsaydım..."],
+  ["travel","seyahat etmek","🌍","tre·vıl","I would travel the world.","Dünyayı gezerdim."],
+  ["world","dünya","🌐","wörld","The world is big.","Dünya büyük."],
+  ["language","dil","🗣️","len·gwiç","English is a world language.","İngilizce bir dünya dilidir."],
+  ["change","değiştirmek; değişim","🔄","çeync","I would change my job.","İşimi değiştirirdim."],
+  ["choose","seçmek","☑️","çu:z","Which one would you choose?","Hangisini seçerdin?"],
+  ["imagine","hayal etmek","🌈","i·me·cin","Imagine a quiet life by the sea.","Deniz kenarında sakin bir hayat düşle."]
+ ],
+ g:{t:"2. koşul: if + geçmiş, would",
+  p:["Gerçek olmayan, hayalî durumlar: <code>If + geçmiş zaman, ... would + fiil</code>. If I had more time, I would read every day (vaktim yok ama olsaydı...).",
+     "Meşhur kalıp: <code>If I were you, I would...</code> (senin yerinde olsam...). Burada herkes için 'were' kullanılır — 'If I was' konuşmada duyulur ama sınavda 'were' doğrudur.",
+     "1. koşulla farkı: 1. koşul MÜMKÜN (If it rains → yağabilir), 2. koşul HAYAL (If I were rich → değilim)."],
+  e:[["If I were rich, I would travel the world.","Zengin olsaydım dünyayı gezerdim."],
+     ["If I had time, I would learn Italian too.","Vaktim olsaydı İtalyanca da öğrenirdim."],
+     ["If I were you, I would take that job.","Yerinde olsam o işi kabul ederdim."],
+     ["What would you do if you won the lottery?","Piyangoyu kazansan ne yapardın?"]]},
+ r:{t:"If I Had One Free Year",
+  s:[["If I had one free year, I would travel slowly.","Bir yıl boş vaktim olsaydı, yavaş yavaş seyahat ederdim."],
+     ["I would visit small towns, not big cities.","Büyük şehirleri değil, küçük kasabaları gezerdim."],
+     ["I would take photos of every beautiful street.","Her güzel sokağın fotoğrafını çekerdim."],
+     ["And of course, I would speak English everywhere.","Ve tabii ki her yerde İngilizce konuşurdum."]]},
+ q:[["Boşluğu doldur: If I ___ rich, I would buy a boat.",["am","were","will be"],1],
+    ["Boşluğu doldur: If I had time, I ___ read more.",["will","would","am going to"],1],
+    ["'Yerinde olsam kabul ederdim' hangisi?",["If I were you, I would accept.","If I am you, I will accept.","If I was you, I accepted."],0],
+    ["Hangisi HAYALÎ durumu anlatır?",["If it rains, we will stay in.","If I were a bird, I would fly.","If you study, you will pass."],1]]},
+
+{d:1, l:"B1", t:"Cümle Makinesi 3: Bağlı Cümleler (because, when, so)",
+ v:[
+  ["because","çünkü","🔗","bi·koz","I was happy because the test was easy.","Test kolay olduğu için mutluydum."],
+  ["when","-dığında","🕰️","wen","Call me when you arrive.","Vardığında beni ara."],
+  ["after","sonra","▶️","a:f·tır","We talked after the meeting.","Toplantıdan sonra konuştuk."],
+  ["so","bu yüzden","➡️","sou","It was late, so we went home.","Geç olmuştu, bu yüzden eve gittik."],
+  ["but","ama","↔️","bat","Small but strong.","Küçük ama güçlü."],
+  ["while","-iken","⏳","wayl","He called while I was working.","Ben çalışırken aradı."],
+  ["until","-e kadar","🛑","an·til","Wait here until I come back.","Ben dönene kadar burada bekle."],
+  ["before","-meden önce","◀️","bi·fo:r","Check the list before you leave.","Çıkmadan önce listeyi kontrol et."]
+ ],
+ g:{t:"Türkçe eki gömer, İngilizce kelimeyle zımbalar",
+  p:["Türkçe bağlacı fiilin İÇİNE gömer: 'vardığ<b>ında</b>', 'çalışır<b>ken</b>', 'gitme<b>den önce</b>'. İngilizce ise iki tam cümleyi ortadaki tek bir KELİMEYLE zımbalar: <b>when</b>, <b>while</b>, <b>before</b>, <b>because</b>, <b>so</b>. İki küçük cümle kur, arasına zımbayı koy — bu kadar.",
+     "Sıra özgürlüğü: bağlaçlı parça başa da sona da gelebilir: <b>When I arrived,</b> the store was full = The store was full <b>when I arrived</b>. Tek kural: bağlaçlı parça BAŞA gelirse araya VİRGÜL koy.",
+     "En sık Türk hatası 'çünkü' dizilişidir. Kalıbı ezberle: önce SONUÇ, sonra <b>because</b> + SEBEP: I stayed home <b>because</b> I was ill. (Hasta olduğum İÇİN evde kaldım — Türkçe sebebi başa alır, İngilizce sona.)"],
+  e:[["Call me when you arrive.","Vardığında beni ara."],
+     ["I was late because the traffic was heavy.","Trafik yoğun olduğu için geç kaldım."],
+     ["Check everything before you send it.","Göndermeden önce her şeyi kontrol et."],
+     ["It was raining, so we waited inside.","Yağmur yağıyordu, bu yüzden içeride bekledik."]]},
+ r:{t:"One Long Day",
+  s:[["When I opened the store, it was still dark.","Mağazayı açtığımda hava hâlâ karanlıktı."],
+     ["The morning was quiet, but the afternoon was crowded.","Sabah sakindi ama öğleden sonra kalabalıktı."],
+     ["I couldn't rest until the last customer left.","Son müşteri gidene kadar dinlenemedim."],
+     ["I was tired, so I slept early that night.","Yorgundum, bu yüzden o gece erken uyudum."]]},
+ q:[["Boşluğu doldur: '___ I arrived, the meeting had started.'",["Because","When","So"],1],
+    ["Sonuç bildiren bağlaç: 'It was late, ___ we went home.'",["because","so","until"],1],
+    ["Sebep bildiren: 'I stayed home ___ I was ill.'",["because","but","so"],0],
+    ["Bağlaçlı parça cümlenin BAŞINA gelirse ne gerekir?",["Nokta","Virgül","Soru işareti"],1]]},
+
+{w:17, l:"B1", t:"Pasif Çatı: Ürün Nerede Üretildi?",
+ v:[
+  ["produced","üretildi","🏭","prı·dyu:st","It is produced in Turkey.","Türkiye'de üretiliyor."],
+  ["sold","satıldı (sell)","🧾","sould","These are sold everywhere.","Bunlar her yerde satılır."],
+  ["delivered","teslim edildi","🚚","di·li·vırd","The order was delivered today.","Sipariş bugün teslim edildi."],
+  ["designed","tasarlandı","✏️","di·zaynd","It was designed in Italy.","İtalya'da tasarlandı."],
+  ["cotton","pamuk","🧶","ko·tın","This shirt is made of cotton.","Bu gömlek pamuktan yapılmış."],
+  ["factory","fabrika","🏭","fek·tı·ri","The factory works day and night.","Fabrika gece gündüz çalışır."],
+  ["quality","kalite","🏅","kwo·li·ti","Quality is more important than price.","Kalite fiyattan önemlidir."],
+  ["label","etiket","🏷️","ley·bıl","Read the label first.","Önce etiketi oku."]
+ ],
+ g:{t:"is/was + V3: yapan değil, yapılan önemli",
+  p:["Kimin yaptığı önemli değilse ya da bilinmiyorsa pasif kullanılır: <code>am/is/are + V3</code> (geniş), <code>was/were + V3</code> (geçmiş). This shirt <b>is made</b> of cotton. The store <b>was opened</b> in 2010.",
+     "Perakendenin dili pasiftir: ürünler üretilir, tasarlanır, satılır, teslim edilir. 'Made in Turkey' etiketi bile pasiftir: (it is) made in Turkey.",
+     "Yapanı söylemek istersen <code>by</code>: The jacket was designed <b>by</b> an Italian team."],
+  e:[["This T-shirt is made of cotton.","Bu tişört pamuktan yapılmıştır."],
+     ["Our products are sold in 18 stores.","Ürünlerimiz 18 mağazada satılıyor."],
+     ["The order was delivered yesterday.","Sipariş dün teslim edildi."],
+     ["The collection was designed by a small team.","Koleksiyon küçük bir ekip tarafından tasarlandı."]]},
+ r:{t:"The Story of a Shirt",
+  s:[["This shirt was designed in Istanbul.","Bu gömlek İstanbul'da tasarlandı."],
+     ["The cotton was produced in the Aegean region.","Pamuk, Ege bölgesinde üretildi."],
+     ["It was made in a small factory.","Küçük bir fabrikada dikildi."],
+     ["Now it is sold in stores all around the country.","Şimdi ülkenin dört bir yanındaki mağazalarda satılıyor."]]},
+ q:[["Boşluğu doldur: This bag ___ in Turkey.",["is made","makes","is making"],0],
+    ["Boşluğu doldur: The order ___ delivered yesterday.",["is","was","were"],1],
+    ["'Ürünlerimiz her yerde satılır' hangisi?",["Our products sell everywhere.","Our products are sold everywhere.","Our products are selling everywhere."],1],
+    ["Yapanı belirtmek için hangi kelime?",["from","by","with"],1]]},
+
+{w:18, l:"B1", t:"Tanımlama: who / which / where",
+ v:[
+  ["person","kişi","🧍","pör·sın","She is the person who helped me.","Bana yardım eden kişi o."],
+  ["place","yer","📍","pleys","This is the place where we met.","Burası tanıştığımız yer."],
+  ["thing","şey","📦","ting","It is the thing which I need.","İhtiyacım olan şey bu."],
+  ["someone","birisi","👤","sam·wan","Someone is waiting for you.","Birisi seni bekliyor."],
+  ["everything","her şey","♾️","ev·ri·ting","Everything is ready.","Her şey hazır."],
+  ["reason","sebep","❓","ri:·zın","That is the reason why I called.","Aramamın sebebi bu."],
+  ["kind","tür, çeşit","🗂️","kaynd","What kind of music do you like?","Ne tür müzik seversin?"],
+  ["own","kendi; sahip olmak","🔑","oun","I want my own store one day.","Bir gün kendi mağazamı istiyorum."]
+ ],
+ g:{t:"who / which / where ile cümle birleştirme",
+  p:["İki kısa cümleyi tek zarif cümleye bağlar: kişiler için <code>who</code>, nesneler için <code>which</code> (veya that), yerler için <code>where</code>.",
+     "She is the manager. + She hired me. → She is the manager <b>who</b> hired me. This is the store. + I work there. → This is the store <b>where</b> I work.",
+     "Konuşurken which yerine <code>that</code> çok yaygın: the jacket that I bought. Kural basit görsel: insan → who, eşya → which/that, mekân → where."],
+  e:[["He is the customer who called this morning.","Bu sabah arayan müşteri o."],
+     ["This is the app which I use every day.","Her gün kullandığım uygulama bu."],
+     ["That is the store where I work.","Çalıştığım mağaza şurası."],
+     ["I know the reason why she left.","Onun neden ayrıldığını biliyorum."]]},
+ r:{t:"People and Places",
+  s:[["Ali is the friend who taught me chess.","Ali, bana satranç öğreten arkadaştır."],
+     ["This is the street where I grew up.","Burası büyüdüğüm sokak."],
+     ["That small shop, which is very old, sells the best tea.","Şu küçük dükkân, ki çok eskidir, en iyi çayı satar."],
+     ["These are the things which make a city home.","Bir şehri yuva yapan şeyler bunlardır."]]},
+ q:[["Boşluğu doldur: She is the person ___ helped me.",["which","who","where"],1],
+    ["Boşluğu doldur: This is the store ___ I work.",["who","which","where"],2],
+    ["Boşluğu doldur: It is the phone ___ I want to buy.",["who","which","where"],1],
+    ["İki cümleyi birleştir: 'He is the man. He fixed my car.'",["He is the man who fixed my car.","He is the man which fixed my car.","He is the man where fixed my car."],0]]},
+{d:2, l:"B1", t:"Zamanların Haritası: B1 Derinleştirme",
+ v:[
+  ["nowadays","bugünlerde","📆","nau·ı·deyz","Nowadays I study every evening.","Bugünlerde her akşam çalışıyorum."],
+  ["lately","son zamanlarda","🆕","leyt·li","I have read a lot lately.","Son zamanlarda çok okudum."],
+  ["these days","bu aralar","🗓️","di:z·deyz","These days the store is quiet.","Bu aralar mağaza sakin."],
+  ["every day","her gün","🔁","ev·ri·dey","I review my cards every day.","Kartlarımı her gün tekrar ederim."],
+  ["right now","tam şu anda","⚡","rayt·nau","I can't talk right now.","Şu anda konuşamam."],
+  ["so far","şimdiye kadar","📊","sou·fa:r","So far, everything is fine.","Şimdiye kadar her şey yolunda."],
+  ["in the past","geçmişte","🏛️","in·dı·pa:st","In the past, I never read books.","Geçmişte hiç kitap okumazdım."],
+  ["at the moment","şu anda","⏱️","et·dı·mou·mınt","She is busy at the moment.","Şu anda meşgul."]
+ ],
+ g:{t:"Dört büyük zaman, tek harita",
+  p:["B1'in kalbi bu iki haftadır. Dört zamanı TEK haritada gör: <b>Geniş</b> (her gün → I work), <b>Şimdiki</b> (şu an → I am working), <b>Geçmiş</b> (bitti, zamanı belli → I worked yesterday), <b>Present Perfect</b> (geçmişten bugüne köprü → I have worked here for ten years).",
+     "Sinyal kelimeyi yakala, zamanı seç: <b>every day / usually</b> → geniş · <b>now / at the moment</b> → şimdiki · <b>yesterday / ago / last</b> → geçmiş · <b>for / since / so far / lately</b> → present perfect. Cümleyi kurmadan ÖNCE sinyali bul.",
+     "Günlük oyun (iki hafta boyunca her gün): bir fiil seç ve dört zamana SESLİ çevir: I drink coffee → I am drinking coffee → I drank coffee → I have drunk coffee. Ağzın kalıba alışsın; B1 testlerinin çoğu bu seçimdir."],
+  e:[["I check the stock every morning.","Stoku her sabah kontrol ederim."],
+     ["I am checking it right now.","Şu anda kontrol ediyorum."],
+     ["I checked it an hour ago.","Bir saat önce kontrol ettim."],
+     ["I have already checked it today.","Bugün zaten kontrol ettim."]]},
+ r:{t:"Four Photos of One Life",
+  s:[["Every day, I open the store at nine.","Her gün mağazayı dokuzda açarım."],
+     ["Right now, I am drinking my first coffee.","Tam şu anda ilk kahvemi içiyorum."],
+     ["Yesterday, I sold twenty jackets.","Dün yirmi ceket sattım."],
+     ["So far this month, I have sold two hundred.","Bu ay şimdiye kadar iki yüz tane sattım."]]},
+ q:[["'every day' hangi zamanın sinyalidir?",["Şimdiki zaman","Geniş zaman","Present Perfect"],1,"Zaman sinyalleri"],
+    ["Boşluğu doldur: 'I ___ him an hour ago.'",["have seen","saw","see"],1,"Geçmiş Zaman"],
+    ["Boşluğu doldur: 'She ___ here since 2019.'",["works","worked","has worked"],2,"Present Perfect"],
+    ["Boşluğu doldur: 'Right now, we ___ the new products.'",["check","are checking","have checked"],1,"Şimdiki Zaman"]]},
+
+{d:2, l:"B1", t:"B1 Ara Sınavı ve Konuşma Kampı",
+ v:[
+  ["exam","sınav","📝","ig·zem","The exam has three parts.","Sınavın üç bölümü var."],
+  ["pass","geçmek (sınav)","🟢","pa:s","I am ready to pass it.","Onu geçmeye hazırım."],
+  ["improve","gelişmek","📈","im·pru:v","My English improves every week.","İngilizcem her hafta gelişiyor."],
+  ["confident","kendinden emin","💪","kon·fi·dınt","Speak in a confident voice.","Kendinden emin bir sesle konuş."],
+  ["describe","tarif etmek","🖼️","dis·krayb","Describe your daily routine.","Günlük rutinini anlat."],
+  ["explain","açıklamak","📖","iks·pleyn","Explain it in simple words.","Basit kelimelerle açıkla."],
+  ["for example","örneğin","🧩","fo:r·ig·za:m·pıl","For example, I like reading.","Örneğin, okumayı severim."],
+  ["in short","kısacası","✂️","in·şo:rt","In short, it was a good year.","Kısacası, iyi bir yıldı."]
+ ],
+ g:{t:"B2 kapısındaki büyük kontrol",
+  p:["Bu ünite B2'nin kapısıdır. Testte A1'den B1'e HER ŞEY karışık gelir: zamanlar, koşullar, pasif, who/which. Yanlış yaptığın her soruda sistem sana hangi konuya döneceğini söyler — o üniteyi yeniden aç, anlatımı oku, testi tekrar dene. Anlamadan geçmek yok.",
+     "Konuşma kampı görevi (iki hafta, her gün): 90 saniyelik sesli konuşma yap. İskelet hep aynı: açılış (<b>I want to talk about...</b>) → 3 cümle gövde (<b>For example, ...</b>) → kapanış (<b>In short, ...</b>). Konu: dünün, işin, ailen, hayalin.",
+     "Bu ünitenin Konuşma Kapısı'ndaki cümleler daha uzundur. Takılırsan 🐢 ile parça parça çalış — ama kendine karşı dürüst ol: geçmeden B2'ye adım atma."],
+  e:[["I want to talk about my job.","İşim hakkında konuşmak istiyorum."],
+     ["For example, I plan the store transfers.","Örneğin, mağaza transferlerini planlarım."],
+     ["My English improves because I practice daily.","Her gün pratik yaptığım için İngilizcem gelişiyor."],
+     ["In short, I am ready for the next level.","Kısacası, bir sonraki seviyeye hazırım."]]},
+ r:{t:"Ready for the Gate",
+  s:[["A year ago, English was a closed door for me.","Bir yıl önce İngilizce benim için kapalı bir kapıydı."],
+     ["I have studied a little every single day since then.","O günden beri her gün azar azar çalıştım."],
+     ["If I continue like this, nothing will stop me.","Böyle devam edersem hiçbir şey beni durduramaz."],
+     ["Now I am standing in front of the B2 gate, confident and calm.","Şimdi B2 kapısının önünde kendimden emin ve sakin duruyorum."]]},
+ q:[["'Hiç yurt dışında çalıştın mı?' hangisi?",["Did you ever work abroad?","Have you ever worked abroad?","Are you ever working abroad?"],1,"Present Perfect — Ünite 16"],
+    ["Boşluğu doldur: 'If I ___ you, I would take that job.'",["am","were","will be"],1,"2. Koşul — Ünite 19"],
+    ["Boşluğu doldur: 'This shirt ___ in Turkey.'",["is made","makes","is making"],0,"Pasif Çatı — Ünite 21"],
+    ["Boşluğu doldur: 'She is the person ___ helped me.'",["which","who","where"],1,"who/which/where — Ünite 22"]]},
+
+/* ============ B2 ============ */
+{w:19, l:"B2", t:"Anlatı Sanatı: Past Perfect",
+ v:[
+  ["arrived","vardı, ulaştı","🛬","ı·rayvd","When I arrived, the meeting had started.","Vardığımda toplantı başlamıştı."],
+  ["left","ayrıldı (leave)","🚪","left","She had already left.","O çoktan ayrılmıştı."],
+  ["realized","fark etti","💡","ri·ı·layzd","I realized I had forgotten my keys.","Anahtarlarımı unuttuğumu fark ettim."],
+  ["forgotten","unutulmuş (forget)","🧠","fır·go·tın","I had forgotten his name.","Adını unutmuştum."],
+  ["suddenly","aniden","⚡","sa·dın·li","Suddenly, the lights went off.","Aniden ışıklar söndü."],
+  ["luckily","şans eseri","🍀","lak·ı·li","Luckily, nobody was hurt.","Şans eseri kimse yaralanmadı."],
+  ["disappeared","kayboldu","🌫️","di·sı·piırd","The pain disappeared.","Ağrı kayboldu."],
+  ["immediately","hemen, derhal","🚀","i·mi:·di·ıt·li","I called him immediately.","Onu hemen aradım."]
+ ],
+ g:{t:"had + V3: geçmişin geçmişi",
+  p:["İki geçmiş olaydan DAHA ÖNCE olanı <code>had + V3</code> ile anlatılır: When I arrived, the film <b>had started</b> (ben varmadan önce başlamıştı).",
+     "Görsel düşün: zaman çizgisinde iki nokta var. Geride kalan nokta = had + V3, yakın nokta = normal geçmiş. Türkçedeki '-mıştı' ekiyle birebir örtüşür: başlamıştı, gitmişti, unutmuştum.",
+     "Hikâye anlatırken güç katar: I realized I <b>had forgotten</b> my wallet (cüzdanımı unutmuş olduğumu fark ettim)."],
+  e:[["When we arrived, the store had closed.","Vardığımızda mağaza kapanmıştı."],
+     ["She had already left when I called.","Aradığımda çoktan ayrılmıştı."],
+     ["I realized I had made a mistake.","Bir hata yapmış olduğumu fark ettim."],
+     ["Luckily, I had saved the file before.","Şans eseri dosyayı önceden kaydetmiştim."]]},
+ r:{t:"A Small Adventure",
+  s:[["When I got to the bus stop, the bus had just left.","Durağa vardığımda otobüs henüz kalkmıştı."],
+     ["I suddenly realized I had forgotten my wallet at home.","Aniden cüzdanımı evde unuttuğumu fark ettim."],
+     ["Luckily, a friend who lived nearby had seen me from his window.","Şans eseri, yakında oturan bir arkadaşım beni penceresinden görmüştü."],
+     ["He paid for my ticket, and my bad morning disappeared.","Biletimi ödedi ve kötü sabahım kayboluverdi."]]},
+ q:[["Boşluğu doldur: When I arrived, the meeting ___ .",["has started","had started","was start"],1],
+    ["Önce olan olay hangisiyle anlatılır?",["will + fiil","had + V3","is + V3"],1],
+    ["'Aradığımda çoktan ayrılmıştı' hangisi?",["She had already left when I called.","She already left when I had called.","She has already left when I call."],0],
+    ["Boşluğu doldur: I realized I ___ my keys.",["have forgotten","had forgotten","forget"],1]]},
+
+{w:20, d:2, l:"B2", t:"Aktarma: Reported Speech ve İş İletişimi",
+ v:[
+  ["said","söyledi (say)","💬","sed","She said she was busy.","Meşgul olduğunu söyledi."],
+  ["told","söyledi, anlattı (tell)","🗣️","tould","He told me the truth.","Bana gerçeği söyledi."],
+  ["asked","sordu, rica etti","🙋","a:skt","She asked where the fitting room was.","Deneme kabininin nerede olduğunu sordu."],
+  ["explained","açıkladı","📖","iks·pleynd","He explained the problem clearly.","Sorunu net şekilde açıkladı."],
+  ["promised","söz verdi","🤝","pro·mist","They promised to deliver on Friday.","Cuma teslim edeceklerine söz verdiler."],
+  ["confirm","onaylamak","☑️","kın·förm","Please confirm the order.","Lütfen siparişi onaylayın."],
+  ["reply","yanıtlamak; yanıt","↩️","rip·lay","I will reply to the email today.","E-postayı bugün yanıtlayacağım."],
+  ["request","talep; talep etmek","📨","rik·west","We received your request.","Talebinizi aldık."]
+ ],
+ g:{t:"Başkasının sözünü aktarmak",
+  p:["Birinin sözünü aktarırken zaman BİR ADIM geriye kayar: 'I <b>am</b> busy' → She said (that) she <b>was</b> busy. 'I <b>will</b> come' → He said he <b>would</b> come. 'I <b>have</b> finished' → She said she <b>had</b> finished.",
+     "<code>say</code> ve <code>tell</code> farkı küçük ama önemli: <code>tell</code> hep bir KİŞİ ister — He told <b>me</b>... / She said... (kişisiz). 'He said me' ❌, 'He told me' ✓.",
+     "Soru aktarırken sıra DÜZ cümleye döner: 'Where <b>is</b> the store?' → She asked where the store <b>was</b> (asked where was ❌)."],
+  e:[["She said she was very tired.","Çok yorgun olduğunu söyledi."],
+     ["The manager told us the store would open late.","Müdür bize mağazanın geç açılacağını söyledi."],
+     ["The customer asked where the exit was.","Müşteri çıkışın nerede olduğunu sordu."],
+     ["They promised the cargo would arrive on Monday.","Kargonun pazartesi geleceğine söz verdiler."]]},
+ r:{t:"A Phone Call",
+  s:[["A customer called and asked where her order was.","Bir müşteri aradı ve siparişinin nerede olduğunu sordu."],
+     ["I explained that the cargo had left the warehouse.","Kargonun depodan çıktığını açıkladım."],
+     ["I told her it would arrive in two days.","İki gün içinde ulaşacağını söyledim."],
+     ["She thanked me and said the reply was very clear.","Teşekkür etti ve yanıtın çok net olduğunu söyledi."]]},
+ q:[["Aktar: 'I am busy.' → She said she ___ busy.",["is","was","were"],1],
+    ["Hangisi DOĞRU?",["He said me the price.","He told me the price.","He told to me price."],1],
+    ["Aktar: 'I will come.' → He said he ___ come.",["will","would","is going"],1],
+    ["Soru aktarımı hangisi DOĞRU?",["She asked where was the store.","She asked where the store was.","She asked where is the store."],1]]},
+
+{w:21, l:"B2", t:"Keşkeler: 3. Koşul ve wish",
+ v:[
+  ["wish","keşke; dilemek","🌠","wiş","I wish I had started earlier.","Keşke daha erken başlasaydım."],
+  ["regret","pişmanlık; pişman olmak","😞","rig·ret","I have no regrets.","Hiç pişmanlığım yok."],
+  ["mistake","hata","❌","mis·teyk","We all make mistakes.","Hepimiz hata yaparız."],
+  ["decision","karar","⚖️","di·si·jın","It was a hard decision.","Zor bir karardı."],
+  ["opportunity","fırsat","🚪","o·pır·tyu:·ni·ti","Don't miss this opportunity.","Bu fırsatı kaçırma."],
+  ["missed","kaçırdı; özledi","🚌","mist","I missed the last bus.","Son otobüsü kaçırdım."],
+  ["differently","farklı şekilde","🔀","di·fı·rınt·li","I would do it differently.","Onu farklı yapardım."],
+  ["earlier","daha erken","⏰","ör·li·ır","You should have come earlier.","Daha erken gelmeliydin."]
+ ],
+ g:{t:"Geçmişin hayali: if + had V3, would have V3",
+  p:["Geçmişte OLMAMIŞ bir şeyin hayali: <code>If + had V3, ... would have V3</code>. If I had studied English at school, I would have found a better job (okumadım, bulamadım — artık değişmez).",
+     "Pişmanlık kalıbı: <code>I wish + had V3</code> = keşke: I wish I had started earlier (keşke daha erken başlasaydım).",
+     "Ama madalyonun öbür yüzü: geçmiş değişmez, bugün değişir. 'I wish I had started at 20' yerine bugün söylenecek en güçlü cümle: <b>The best time to start was 20 years ago. The second best time is now.</b>"],
+  e:[["If I had known, I would have called you.","Bilseydim seni arardım."],
+     ["If we had left earlier, we wouldn't have missed the bus.","Daha erken çıksaydık otobüsü kaçırmazdık."],
+     ["I wish I had taken more photos.","Keşke daha çok fotoğraf çekseydim."],
+     ["She wishes she had chosen differently.","Keşke farklı seçseydim diyor."]]},
+ r:{t:"No Regrets",
+  s:[["Years ago, I missed a chance to work abroad.","Yıllar önce yurt dışında çalışma fırsatını kaçırdım."],
+     ["If I had accepted the offer, my life would have been different.","Teklifi kabul etseydim hayatım farklı olurdu."],
+     ["For a long time, I wished I had decided differently.","Uzun süre keşke farklı karar verseydim dedim."],
+     ["But now I know: the second best time to start is always now.","Ama artık biliyorum: başlamak için en iyi ikinci zaman her zaman şimdidir."]]},
+ q:[["Boşluğu doldur: If I had known, I ___ you.",["would call","would have called","will call"],1],
+    ["'Keşke daha erken başlasaydım' hangisi?",["I wish I started earlier.","I wish I had started earlier.","I wish I would start earlier."],1],
+    ["Boşluğu doldur: If we ___ earlier, we wouldn't have missed the bus.",["left","had left","would leave"],1],
+    ["3. koşul neyi anlatır?",["Gelecek planını","Geçmişte olmamış şeyin hayalini","Şu anki alışkanlığı"],1]]},
+
+{w:22, l:"B2", t:"Tahmin Yürütme: must be / might be / can't be",
+ v:[
+  ["probably","muhtemelen","📊","pro·bıb·li","He is probably at home.","Muhtemelen evdedir."],
+  ["definitely","kesinlikle","💯","de·fi·nit·li","This is definitely the right way.","Bu kesinlikle doğru yol."],
+  ["possible","mümkün","🟢","po·sı·bıl","Everything is possible.","Her şey mümkün."],
+  ["impossible","imkânsız","🔴","im·po·sı·bıl","That is impossible!","Bu imkânsız!"],
+  ["certain","emin, kesin","🔒","sör·tın","Are you certain about the date?","Tarihten emin misin?"],
+  ["evidence","kanıt","🔎","e·vi·dıns","There is no evidence for that.","Buna dair kanıt yok."],
+  ["guess","tahmin; tahmin etmek","🎯","ges","Let me guess the answer.","Cevabı tahmin edeyim."],
+  ["sure","emin","👌","şuır","I am not sure yet.","Henüz emin değilim."]
+ ],
+ g:{t:"Kanıta göre konuşmak",
+  p:["Elindeki kanıta göre üç seviye tahmin: <code>must be</code> = kesin öyledir (ışıklar açık → He must be at home). <code>might / may / could be</code> = belki (He might be in a meeting). <code>can't be</code> = imkânsız, kesin değildir (He can't be at home, his car isn't there).",
+     "Dikkat: buradaki <code>must</code> zorunluluk değil, güçlü tahmindir. Ve <code>can't</code> 'yapamaz' değil, 'olamaz' demektir. Bağlam her şeydir.",
+     "Bu yapı seni B2 yapar: artık sadece bilgi vermiyor, akıl yürütüyorsun."],
+  e:[["The store is full — it must be sale season.","Mağaza dolu — indirim sezonu olmalı."],
+     ["She might be on the bus, she isn't answering.","Otobüste olabilir, telefonu açmıyor."],
+     ["That price can't be right, it is too cheap.","O fiyat doğru olamaz, fazla ucuz."],
+     ["You worked all day — you must be tired.","Bütün gün çalıştın — yorgun olmalısın."]]},
+ r:{t:"The Empty Street",
+  s:[["The street is completely empty this morning.","Sokak bu sabah tamamen boş."],
+     ["It must be a holiday — the shops are closed too.","Tatil olmalı — dükkânlar da kapalı."],
+     ["That noise might be the neighbours moving furniture.","Şu ses, komşuların mobilya taşıması olabilir."],
+     ["It can't be a market day, because the square is silent.","Pazar günü olamaz, çünkü meydan sessiz."]]},
+ q:[["Işıklar açık, araba kapıda: 'He ___ at home.'",["can't be","must be","mightn't be"],1],
+    ["Emin değilsin, sadece ihtimal: 'She ___ in a meeting.'",["must be","might be","can't be"],1],
+    ["Fiyat inanılmaz düşük: 'That ___ right.'",["must be","can't be","might be"],1],
+    ["Buradaki 'must' ne anlatır: 'You must be tired.'",["Zorunluluk","Güçlü tahmin","Yasak"],1]]},
+
+{w:23, l:"B2", t:"Phrasal Verbs ve Resmî E-posta",
+ v:[
+  ["find out","öğrenmek, ortaya çıkarmak","🕵️","faynd·aut","I will find out the price.","Fiyatı öğreneceğim."],
+  ["give up","vazgeçmek, bırakmak","🏳️","giv·ap","Never give up!","Asla vazgeçme!"],
+  ["look for","aramak","🔍","luk·fo:r","I am looking for the invoice.","Faturayı arıyorum."],
+  ["set up","kurmak","🧩","set·ap","We set up a new system.","Yeni bir sistem kurduk."],
+  ["carry on","devam etmek","▶️","ke·ri·on","Carry on with the good work.","İyi çalışmaya devam et."],
+  ["deal with","ilgilenmek, halletmek","🤝","di:l·wit","I will deal with the problem.","Sorunla ben ilgileneceğim."],
+  ["attach","eklemek (dosya)","📎","ı·teç","I have attached the report.","Raporu ekledim."],
+  ["regards","saygılar (e-posta)","🖋️","ri·ga:rdz","Best regards, Kerem","Saygılarımla, Kerem"]
+ ],
+ g:{t:"Fiil + küçük kelime = yeni anlam",
+  p:["Phrasal verb = fiil + edat, ve anlam bambaşka olabilir: give (vermek) + up (yukarı) = vazgeçmek! Bunları tek tek çevirme, RESİM olarak öğren: 'give up' = havlu atan boksör görüntüsü. Görsel hafızan burada altın değerinde.",
+     "Resmî e-postanın iskeleti dört kalıptır: Açılış: <code>Dear Mr / Ms ...</code> — Amaç: <code>I am writing to ask about...</code> — Ek: <code>Please find the file attached.</code> — Kapanış: <code>Best regards,</code> + isim.",
+     "Aradaki her şeyi basit tut. Kısa cümle kuran adam, uzun cümlede boğulan adamdan her zaman daha profesyonel görünür."],
+  e:[["I will find out and reply today.","Öğrenip bugün yanıtlayacağım."],
+     ["We are looking for a faster solution.","Daha hızlı bir çözüm arıyoruz."],
+     ["Our team will deal with the request.","Talebinizle ekibimiz ilgilenecek."],
+     ["Please find the report attached.","Raporu ekte bulabilirsiniz."]]},
+ r:{t:"A Short Email",
+  s:[["Dear Ms Brown,","Sayın Bayan Brown,"],
+     ["I am writing to ask about our last order.","Son siparişimiz hakkında bilgi almak için yazıyorum."],
+     ["I have attached the list, and we will deal with the rest.","Listeyi ekledim, gerisiyle biz ilgileneceğiz."],
+     ["Best regards, Kerem","Saygılarımla, Kerem"]]},
+ q:[["'Vazgeçmek' hangisi?",["give up","give out","give on"],0],
+    ["'Sorunla ben ilgileneceğim' hangisi?",["I will deal with the problem.","I will deal the problem.","I will look up the problem."],0],
+    ["Resmî e-posta kapanışı hangisi?",["See you!","Best regards,","Bye bye,"],1],
+    ["'Raporu ekledim' hangisi?",["I have attached the report.","I have attacked the report.","I am attach the report."],0]]},
+
+{w:24, l:"B2", t:"Görüş Bildirme: although / however / despite",
+ v:[
+  ["although","her ne kadar, -e rağmen","⚖️","o:l·dou","Although it was hard, I finished.","Zor olmasına rağmen bitirdim."],
+  ["however","ancak, yine de","🔃","hau·e·vır","However, there is a problem.","Ancak bir sorun var."],
+  ["despite","-e rağmen","🧗","dis·payt","Despite the rain, we went out.","Yağmura rağmen dışarı çıktık."],
+  ["opinion","görüş, fikir","💭","ı·pin·yın","In my opinion, it is worth it.","Bence buna değer."],
+  ["agree","katılmak, aynı fikirde olmak","👍","ıg·ri:","I agree with you.","Sana katılıyorum."],
+  ["disagree","katılmamak","👎","di·sıg·ri:","I disagree with that idea.","O fikre katılmıyorum."],
+  ["argument","argüman, savunulan görüş","🗂️","a:r·gyu·mınt","It is a strong argument.","Güçlü bir argüman."],
+  ["therefore","bu yüzden, dolayısıyla","➡️","deır·fo:r","Therefore, we should start now.","Dolayısıyla şimdi başlamalıyız."]
+ ],
+ g:{t:"Zıtlık ve sonuç bağlaçları: B2'nin imzası",
+  p:["Zıtlık üç şekilde kurulur — fark, arkasından gelen yapıdadır: <code>although + cümle</code> (Although it was expensive, I bought it), <code>despite + isim</code> (Despite the price, I bought it), <code>however</code> yeni cümle başlatır (It was expensive. However, I bought it).",
+     "Görüş bildirme iskeleti: <code>In my opinion, ...</code> → gerekçe → <code>therefore, ...</code>. Katılmak/katılmamak: I agree / I disagree, because...",
+     "Bu üniteyle artık sadece cümle kurmuyorsun — fikir savunuyorsun. B2'nin tanımı tam olarak budur: bağımsız kullanıcı."],
+  e:[["Although English is hard for me, I have never given up.","İngilizce benim için zor olsa da asla vazgeçmedim."],
+     ["Despite my dyslexia, I read better every month.","Disleksime rağmen her ay daha iyi okuyorum."],
+     ["The method is slow. However, it is permanent.","Yöntem yavaş. Ancak kalıcı."],
+     ["In my opinion, daily practice is the key; therefore, I never skip it.","Bence günlük pratik anahtardır; bu yüzden asla atlamam."]]},
+ r:{t:"My Journey",
+  s:[["Six months ago, I couldn't say a full sentence in English.","Altı ay önce İngilizce tam bir cümle kuramıyordum."],
+     ["Although learning was harder for me, I studied a little every day.","Öğrenmek benim için daha zor olsa da her gün biraz çalıştım."],
+     ["Despite the difficult weeks, I never stopped my reviews.","Zor haftalara rağmen tekrarlarımı hiç bırakmadım."],
+     ["Therefore, today I can read, speak, and understand. This is just the beginning.","Bu yüzden bugün okuyabiliyor, konuşabiliyor ve anlayabiliyorum. Bu daha sadece başlangıç."]]},
+ q:[["Boşluğu doldur: ___ the rain, we went out. (arkasında isim var)",["Although","Despite","However"],1],
+    ["Boşluğu doldur: ___ it was hard, I finished it. (arkasında cümle var)",["Although","Despite","Therefore"],0],
+    ["'Bence buna değer' hangisi?",["For my opinion, it is worth it.","In my opinion, it is worth it.","By my opinion, it is worth it."],1],
+    ["Sonuç bildiren bağlaç hangisi?",["however","although","therefore"],2]]},
+{d:2, l:"B2", t:"B2 Finali: Büyük Tekrar ve Bitirme Sınavı",
+ v:[
+  ["achieve","başarmak","🏆","ı·çi:v","You can achieve anything.","Her şeyi başarabilirsin."],
+  ["journey","yolculuk","🛤️","cör·ni","It was a long journey.","Uzun bir yolculuktu."],
+  ["proud","gururlu","🦁","praud","I am proud of myself.","Kendimle gurur duyuyorum."],
+  ["fluent","akıcı","🌊","flu:·ınt","She is fluent in English.","İngilizceyi akıcı konuşuyor."],
+  ["goal","hedef","🎯","goul","My next goal is speaking practice.","Sıradaki hedefim konuşma pratiği."],
+  ["continue","devam etmek","▶️","kın·tin·yu","Continue reading in English.","İngilizce okumaya devam et."],
+  ["certificate","sertifika","📜","sır·ti·fi·kıt","I want an official certificate.","Resmî bir sertifika istiyorum."],
+  ["success","başarı","🌟","sık·ses","Success is daily repetition.","Başarı, günlük tekrardır."]
+ ],
+ g:{t:"Mezuniyet: son kontrol ve sonrası",
+  p:["Final sınavı tüm kursu tarar: zamanlar, koşullar, pasif, aktarma, bağlaçlar. 5/6 + Konuşma Kapısı = mezuniyet. Yanlış yaptığın konunun adresi yine söylenecek — dön, kapat, gel.",
+     "B2 sonrası yol haritan: 1) Diziyi önce İngilizce ALTYAZILI izle, sonra altyazıyı kapat. 2) Beelinguapp'te B2 hikâyelerini Türkçesiz oku. 3) Konuşma pratiğini asla bırakma: ELSA serbest mod veya haftada bir konuşma kulübü. 4) İstersen resmî mühür: IELTS veya TOEFL.",
+     "Ve unutma: bu kursu disleksiyle bitirdin. Kimsenin sana kolay demediği bir yolu, her gün küçük adımlarla yürüdün. Yavaş başlayan, sağlam bitirir."],
+  e:[["Although it was hard, I never gave up.","Zor olmasına rağmen asla vazgeçmedim."],
+     ["I have achieved my goal step by step.","Hedefimi adım adım başardım."],
+     ["If I had stopped, I would have lost everything.","Durmuş olsaydım her şeyi kaybederdim."],
+     ["Therefore, my journey will continue.","Bu yüzden yolculuğum devam edecek."]]},
+ r:{t:"Graduation Day",
+  s:[["Nine months ago, this journey started with the word 'hello'.","Dokuz ay önce bu yolculuk 'hello' kelimesiyle başladı."],
+     ["Many people think dyslexia makes English impossible.","Birçok insan disleksinin İngilizceyi imkânsız kıldığını düşünür."],
+     ["However, I studied, repeated, and spoke a little every day.","Ancak ben her gün biraz çalıştım, tekrar ettim ve konuştum."],
+     ["Today I can proudly say: I did it, and this is only the beginning.","Bugün gururla söyleyebilirim: Başardım ve bu daha sadece başlangıç."]]},
+ q:[["Aktar: 'I will come.' → He said he ___ come.",["will","would","was"],1,"Reported Speech — Ünite 26"],
+    ["Boşluğu doldur: 'When I arrived, the meeting ___ .'",["has started","had started","starts"],1,"Past Perfect — Ünite 25"],
+    ["Boşluğu doldur: '___ the rain, we went out.'",["Although","Despite","However"],1,"Bağlaçlar — Ünite 30"],
+    ["Boşluğu doldur: 'That price ___ right — it is too cheap.'",["must be","can't be","might be"],1,"Tahmin — Ünite 28"]]}
+
+];
+
+/* =====================================================
+   DEPOLAMA — localStorage varsa kalıcı, yoksa oturum içi
+   ===================================================== */
+var store = {
+  ok: true, mem: {},
+  get: function(k, d){
+    try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+    catch(e){ this.ok = false; return (k in this.mem) ? this.mem[k] : d; }
+  },
+  set: function(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); }
+    catch(e){ this.ok = false; this.mem[k] = v; }
+  }
+};
+
+var DAY = 86400000;
+var RSTAGES = [3, 7, 14, 30, 60, 90];  // ünite tekrar aralıkları (gün)
+var HSTAGES = [3, 7, 14, 30];          // zor cümle aralıkları (gün)
+
+var state = store.get("kurs9", null) || {
+  open: 1, passed: {}, stars: {}, pron: {}, reviews: {}, hard: {},
+  start: Date.now(), slow: false, fsIdx: 1, ls: false, manual: false
+};
+state.pron = state.pron || {}; state.hard = state.hard || {};
+function save(){ store.set("kurs9", state); }
+
+/* ---------- Hafta hesabı (d = ünite süresi, hafta) ---------- */
+var WEEKS = (function(){
+  var list = [], w = 1;
+  for(var i=0; i<DATA.length; i++){
+    var d = DATA[i].d || 1;
+    list.push({a: w, b: w + d - 1});
+    w += d;
+  }
+  return {list: list, total: w - 1};
+})();
+function wkLabel(i){
+  var x = WEEKS.list[i];
+  return x.a === x.b ? ("Hafta " + x.a) : ("Hafta " + x.a + "–" + x.b);
+}
+function unitDone(i){ return state.passed[i] && state.pron[i]; }
+
+/* ---------- Okuma ayarları ---------- */
+var fsSteps = [0.94, 1, 1.08, 1.18, 1.3];
+function fontStep(d){
+  state.fsIdx = Math.max(0, Math.min(fsSteps.length-1, (state.fsIdx||1)+d));
+  applySettings(); save();
+}
+function toggleLS(){ state.ls = !state.ls; applySettings(); save(); }
+function toggleSlow(){ state.slow = !state.slow; applySettings(); save(); }
+function applySettings(){
+  document.documentElement.style.setProperty("--fs", fsSteps[state.fsIdx||1]+"rem");
+  document.documentElement.style.setProperty("--ls", state.ls ? "0.07em" : "0em");
+  document.documentElement.style.setProperty("--ws", state.ls ? "0.28em" : "0em");
+  document.documentElement.style.setProperty("--lh", state.ls ? "1.95" : "1.7");
+  var lb = document.getElementById("lsBtn"); if(lb) lb.setAttribute("aria-pressed", !!state.ls);
+  var sb = document.getElementById("slowBtn"); if(sb) sb.setAttribute("aria-pressed", !!state.slow);
+}
+
+/* ---------- Sesli okuma (TTS) ---------- */
+var passagePlaying = false;
+function speak(text, cb){
+  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+    alert("Bu tarayıcıda sesli okuma desteklenmiyor. Safari veya Chrome kullan."); return null;
+  }
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = state.slow ? 0.65 : 0.85;
+  if(cb) u.onend = cb;
+  window.speechSynthesis.speak(u);
+  return u;
+}
+function saySlow(text){
+  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  stopPassage(); speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-US"; u.rate = 0.5;
+  speechSynthesis.speak(u);
+}
+function sayBtn(text){ stopPassage(); if(window.speechSynthesis) speechSynthesis.cancel(); speak(text); }
+function playPassage(i){
+  stopPassage();
+  var sents = document.querySelectorAll("#passage .sent");
+  if(!sents.length) return;
+  passagePlaying = true;
+  var idx = 0;
+  function nextSent(){
+    if(!passagePlaying || idx >= sents.length){ stopPassage(); return; }
+    for(var j=0;j<sents.length;j++) sents[j].classList.remove("reading");
+    sents[idx].classList.add("reading");
+    sents[idx].scrollIntoView({block:"center", behavior:"smooth"});
+    var en = DATA[i].r.s[idx][0];
+    idx++;
+    var u = speak(en, function(){ setTimeout(nextSent, 350); });
+    if(!u) stopPassage();
+  }
+  nextSent();
+}
+function stopPassage(){
+  passagePlaying = false;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  var sents = document.querySelectorAll("#passage .sent");
+  for(var j=0;j<sents.length;j++) sents[j].classList.remove("reading");
+}
+function focusSent(el){
+  var p = document.getElementById("passage");
+  if(!p || !el) return;
+  var was = el.classList.contains("focus");
+  var all = p.querySelectorAll(".sent");
+  for(var j=0;j<all.length;j++) all[j].classList.remove("focus");
+  if(was){ p.classList.remove("focusmode"); }
+  else { el.classList.add("focus"); p.classList.add("focusmode"); }
+}
+function toggleTr(){
+  var p = document.getElementById("passage");
+  if(p) p.classList.toggle("show-tr");
+}
+
+/* ---------- Ses tanıma (telaffuz puanlama) ---------- */
+var SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function srOn(){ return !!SRClass && !state.manual; }
+function listenOnce(cb){
+  if(!SRClass){ cb(null); return; }
+  var r;
+  try{ r = new SRClass(); } catch(e){ cb(null); return; }
+  r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 5;
+  var done = false;
+  r.onresult = function(e){
+    done = true;
+    var alts = e.results[0], out = [];
+    for(var i=0;i<alts.length;i++) out.push(alts[i].transcript || "");
+    cb(out);
+  };
+  r.onerror = function(){ if(!done){ done = true; cb(null); } };
+  r.onend = function(){ if(!done){ done = true; cb(null); } };
+  try{ r.start(); } catch(e){ if(!done){ done = true; cb(null); } }
+}
+function normWords(s){
+  return String(s).toLowerCase().replace(/[^a-zçğıöşü0-9' ]+/gi, " ").split(/\s+/).filter(Boolean);
+}
+function lcsLen(a, b){
+  var m = a.length, n = b.length, dp = [];
+  for(var i=0;i<=m;i++){ dp.push([]); for(var j=0;j<=n;j++) dp[i].push(0); }
+  for(i=1;i<=m;i++) for(j=1;j<=n;j++)
+    dp[i][j] = (a[i-1]===b[j-1]) ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
+  return dp[m][n];
+}
+function simScore(said, target){
+  var a = normWords(said), b = normWords(target);
+  if(!b.length) return 0;
+  return Math.min(1, lcsLen(a, b) / b.length);
+}
+function bestScore(alts, target){
+  var best = {sc: 0, heard: ""};
+  for(var i=0;i<alts.length;i++){
+    var sc = simScore(alts[i], target);
+    if(sc >= best.sc){ best = {sc: sc, heard: alts[i]}; }
+  }
+  return best;
+}
+
+/* ---------- Yardımcılar ---------- */
+function shuffle(a){
+  a = a.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function jsq(s){ return esc(s).replace(/'/g, "\\'"); }
+function pronHtml(p){
+  var parts = p.split("·"), out = "";
+  for(var i=0;i<parts.length;i++){
+    out += '<span class="p'+(i%3)+'">'+esc(parts[i])+'</span>';
+    if(i<parts.length-1) out += '<span style="color:#B9B29E">·</span>';
+  }
+  return out;
+}
+function levelUnits(l){ var r=[]; for(var i=0;i<DATA.length;i++) if(DATA[i].l===l) r.push(i); return r; }
+function calWeek(){
+  var w = Math.floor((Date.now() - (state.start||Date.now())) / (7*DAY)) + 1;
+  return Math.max(1, Math.min(WEEKS.total, w));
+}
+
+/* ---------- Test üretimi ---------- */
+function sentPool(unit){ return unit.r.s.concat(unit.g.e); }
+function genVocabQuiz(unit, n){
+  var qs = [];
+  // 4 kelime sorusu
+  var pool = shuffle(unit.v).slice(0, 4);
+  for(var i=0;i<pool.length;i++){
+    var w = pool[i];
+    var others = shuffle(unit.v.filter(function(x){ return x[0] !== w[0]; })).slice(0,3);
+    if(i % 2 === 0){
+      var opts = shuffle([w[0]].concat(others.map(function(x){return x[0];})));
+      qs.push({q:'Bunun İngilizcesi hangisi?', big:w[2]+'<br><span style="font-size:.45em">'+esc(w[1])+'</span>',
+               opts:opts, a:opts.indexOf(w[0]), sayOpt:true});
+    } else {
+      var opts2 = shuffle([w[1]].concat(others.map(function(x){return x[1];})));
+      qs.push({q:'Bu kelimenin Türkçesi hangisi?', big:'<b>'+esc(w[0])+'</b>',
+               say:w[0], opts:opts2, a:opts2.indexOf(w[1])});
+    }
+  }
+  // 2 dinleme sorusu
+  var sents = shuffle(sentPool(unit));
+  for(var k=0;k<2 && k<sents.length;k++){
+    var target = sents[k][0];
+    var dis = shuffle(sentPool(unit).filter(function(x){ return x[0] !== target; })).slice(0,2)
+              .map(function(x){ return x[0]; });
+    var lopts = shuffle([target].concat(dis));
+    qs.push({listen:target, q:'🎧 Dinle: hangi cümleyi duydun?', opts:lopts, a:lopts.indexOf(target)});
+  }
+  return shuffle(qs);
+}
+function pickOrder(unit){
+  var cands = sentPool(unit).filter(function(s){
+    var n = s[0].split(/\s+/).length; return n >= 4 && n <= 9;
+  });
+  if(!cands.length) cands = sentPool(unit);
+  var s = cands[Math.floor(Math.random()*cands.length)];
+  return {order:true, en:s[0], tr:s[1], target:s[0].split(/\s+/)};
+}
+function genHard(unit){
+  var qs = shuffle(unit.q).slice(0,3).map(function(x){
+    return {q:esc(x[0]), opts:x[1], a:x[2], topic:x[3]||null};
+  });
+  qs.push(pickOrder(unit));
+  var sp = unit.v.filter(function(x){ return x[0].length <= 12; });
+  if(sp.length < 2) sp = unit.v.slice().sort(function(a,b){ return a[0].length - b[0].length; });
+  sp = shuffle(sp).slice(0,2);
+  for(var i=0;i<sp.length;i++) qs.push({spell:true, word:sp[i][0], tr:sp[i][1], emoji:sp[i][2]});
+  return shuffle(qs);
+}
+
+/* ---------- İlerleme + Zor Cümleler ---------- */
+function applyPass(i, mode){
+  state.passed[i] = 1;
+  if(mode === "hard") state.stars[i] = 1;
+  if(!state.reviews[i]) state.reviews[i] = {s: 0, due: Date.now() + 1*DAY};
+  checkUnlock(i);
+}
+function checkUnlock(i){
+  if(state.passed[i] && state.pron[i] && i + 1 < DATA.length && state.open < i + 2){
+    state.open = i + 2;
+  }
+  save();
+}
+function dueReviews(){
+  var out = [];
+  for(var k in state.reviews){
+    if(state.passed[k] && state.reviews[k].due <= Date.now()) out.push(parseInt(k,10));
+  }
+  return out.sort(function(a,b){return a-b;});
+}
+function applyReviewResult(i, ok){
+  var r = state.reviews[i]; if(!r) return;
+  if(ok){ r.s = Math.min(r.s + 1, RSTAGES.length - 1); r.due = Date.now() + RSTAGES[r.s]*DAY; }
+  else { r.due = Date.now() + 1*DAY; }
+  save();
+}
+function hid(en){ return String(en).toLowerCase().trim(); }
+function addHard(en, tr, u, typ, opt){
+  opt = opt || {};
+  var k = hid(en), it = state.hard[k];
+  if(it){ it.fails++; it.red = true; it.due = Date.now() + DAY; }
+  else{
+    state.hard[k] = {en:en, tr:tr, u:u, typ:typ, fails:1, s:0,
+                     red:(opt.red === false ? false : true),
+                     due: Date.now() + (opt.days || 1)*DAY};
+  }
+  save(); updateBadge();
+}
+function dueHard(){
+  var out = [];
+  for(var k in state.hard){ if(state.hard[k].due <= Date.now()) out.push(k); }
+  return out.sort(function(a,b){ return state.hard[a].due - state.hard[b].due; });
+}
+function updateBadge(){
+  var n = dueReviews().length + dueHard().length;
+  var b = document.getElementById("revBadge");
+  if(b){ b.textContent = n; b.className = "badge" + (n ? " show" : ""); }
+}
+
+/* ---------- Görünümler ---------- */
+var V = document.getElementById("view");
+function setNav(id){
+  ["map","rev","info"].forEach(function(x){
+    var el = document.getElementById("nav-"+x);
+    if(el) el.className = (x===id) ? "on" : "";
+  });
+}
+function go(id){
+  stopPassage();
+  if(id==="map") renderMap();
+  else if(id==="rev") renderReviewList();
+  else renderInfo();
+}
+
+function renderMap(){
+  setNav("map"); updateBadge();
+  var stars = Object.keys(state.stars).length, done = 0;
+  for(var di=0; di<DATA.length; di++) if(unitDone(di)) done++;
+  var html = '<div class="stats">'+
+    '<div class="stat">Ünite: <b>'+done+'</b> / '+DATA.length+'</div>'+
+    '<div class="stat">⭐ <b>'+stars+'</b></div>'+
+    '<div class="stat">🔥 <b>'+Object.keys(state.hard).length+'</b></div>'+
+    '<div class="stat">Takvim: <b>Hf '+calWeek()+'</b> / '+WEEKS.total+'</div></div>';
+  var dh = dueHard().length;
+  if(dh) html += '<button class="rem" onclick="go(\'rev\')">🔥 '+dh+' zor cümlen tekrarını bekliyor — dokun ve çalış →</button>';
+  ["A1","A2","B1","B2"].forEach(function(l){
+    var us = levelUnits(l);
+    if(!us.length) return;
+    html += '<div class="lvl"><div class="lvlhead"><span class="lvlbadge">'+l+'</span>'+
+            '<span>Hafta '+WEEKS.list[us[0]].a+'–'+WEEKS.list[us[us.length-1]].b+'</span></div><div class="units">';
+    us.forEach(function(i){
+      var u = DATA[i], locked = i >= state.open;
+      var st = locked ? "🔒" : unitDone(i) ? (state.stars[i] ? "⭐" : "✅")
+               : (state.passed[i] && !state.pron[i]) ? "🎤" : "▶️";
+      var hint = locked ? ' · Önceki üniteyi tamamla'
+               : (state.passed[i] && !state.pron[i]) ? ' · Konuşma Kapısı bekliyor' : '';
+      var cls = "ucard" + (locked?" locked":"") + (unitDone(i)?" done":"") + (i===state.open-1 && !unitDone(i) ? " next":"");
+      html += '<button class="'+cls+'" '+(locked?'disabled':'onclick="renderUnit('+i+')"')+'>'+
+        '<span class="st">'+st+'</span><span class="tt"><b>'+esc(u.t)+'</b>'+
+        '<small>'+wkLabel(i)+hint+'</small></span></button>';
+    });
+    html += '</div></div>';
+  });
+  html += '<div class="note"><h4>9 aylık hedef</h4>'+DATA.length+' ünite, '+WEEKS.total+' hafta (~9 ay). Kamp ve sınav üniteleri 2 haftalıktır. Bir ünite planından uzun sürerse takvim esner, zincir kopmaz — tek kural: 🔥 tekrarları asla atlama.</div>';
+  V.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+function renderUnit(i){
+  setNav("map");
+  var u = DATA[i];
+  var html = '<div class="topbar"><button class="back" onclick="go(\'map\')">← Harita</button>'+
+    '<span class="weektag">'+wkLabel(i)+' · '+u.l+'</span></div>'+
+    '<h2 class="utitle">'+esc(u.t)+'</h2>';
+
+  html += '<div class="sec"><h3>1 · Kelimeler <span style="text-transform:none;font-weight:400">(her birini 3 kez sesli söyle)</span></h3><div class="vgrid">';
+  u.v.forEach(function(w){
+    html += '<div class="vcard"><div class="vtop"><span class="vemoji">'+w[2]+'</span><div>'+
+      '<div class="ven">'+esc(w[0])+'</div><div class="vpron">'+pronHtml(w[3])+'</div>'+
+      '<div class="vtr">'+esc(w[1])+'</div></div>'+
+      '<button class="say" onclick="sayBtn(\''+jsq(w[0])+'\')">🔊</button></div>'+
+      '<div class="vex"><b>'+esc(w[4])+'</b><i>'+esc(w[5])+'</i>'+
+      '<button class="say2" onclick="sayBtn(\''+jsq(w[4])+'\')">🔊 Cümleyi dinle</button></div></div>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="sec"><h3>2 · Konu Anlatımı ve Cümle Dizilişi</h3><div class="gbox">';
+  u.g.p.forEach(function(p){ html += '<p>'+p+'</p>'; });
+  u.g.e.forEach(function(e){
+    html += '<div class="gex"><div><b>'+esc(e[0])+'</b><i>'+esc(e[1])+'</i></div>'+
+      '<button class="say" onclick="sayBtn(\''+jsq(e[0])+'\')">🔊</button></div>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="sec"><h3>3 · Dinleme ve Sesli Okuma</h3><div class="rbox" id="passage">'+
+    '<h4>'+esc(u.r.t)+'</h4><div class="rctrl">'+
+    '<button class="rbtn" onclick="playPassage('+i+')">▶️ Baştan oku (karaoke)</button>'+
+    '<button class="rbtn alt" onclick="stopPassage()">⏹ Durdur</button>'+
+    '<button class="rbtn alt" onclick="toggleTr()">🇹🇷 Türkçesi</button></div>'+
+    '<div style="font-size:.85em;color:var(--soft);margin-bottom:.5rem">👆 Bir cümleye dokun: sadece o cümle parlar, satır kaybolmaz (tekrar dokun: kapat)</div>';
+  u.r.s.forEach(function(s){
+    html += '<div class="sent"><button class="s-say" onclick="sayBtn(\''+jsq(s[0])+'\')">🔊</button>'+
+      '<div onclick="focusSent(this.parentNode)"><div class="en">'+esc(s[0])+'</div><div class="tr">'+esc(s[1])+'</div></div></div>';
+  });
+  html += '<div class="rtip"><b>4 turluk çalışma:</b> 1) Ekrana BAKMADAN 2 kez sadece dinle (kulak turu). '+
+    '2) Karaoke ile göz-kulak birlikte takip et. 3) Sesle BİRLİKTE oku (gölgeleme). '+
+    '4) Sesi kapat, kendin sesli oku — kelime sonlarındaki -s, -ed eklerini abartarak söyle. '+
+    'Bu metnin ilk 3 cümlesi birazdan Konuşma Kapısı\'nda senden istenecek.</div></div></div>';
+
+  var pOk = !!state.pron[i];
+  html += '<div class="sec"><h3>4 · Test ve Konuşma Kapısı</h3><div class="tests">'+
+    '<button class="tbtn" onclick="startQuiz('+i+',\'easy\')"><b>🟢 Kolay Test</b><small>6 soru: resimli kelime + dinleme · geçmek için 5 doğru</small></button>'+
+    '<button class="tbtn hard" onclick="startQuiz('+i+',\'hard\')"><b>🟠 Zor Test ⭐</b><small>6 soru: dil bilgisi + kelime dizme + yazım · 5 doğru · yıldız kazandırır</small></button>'+
+    '</div>'+
+    '<button class="tbtn" style="width:100%;margin-top:.7rem;border-color:'+(pOk?'var(--ok)':'var(--bad)')+'" onclick="renderPron('+i+')">'+
+    '<b style="color:'+(pOk?'var(--ok)':'var(--bad)')+'">🎤 Konuşma Kapısı '+(pOk?'✓ geçildi':'(zorunlu)')+'</b>'+
+    '<small>'+(pOk?'İstersen yeniden çalışabilirsin.':'Metnin ilk 3 cümlesini sesli okuyacaksın; telaffuzun puanlanır.')+'</small></button>'+
+    '<div class="note"><h4>Kural</h4>Ünitenin tamamlanması = yazılı test (kolay VEYA zor, 5/6) <b>+ Konuşma Kapısı</b>. '+
+    'İkisi bitmeden sonraki ünite açılmaz. Konuşma Kapısı\'nda bir cümleyi geçemezsen o cümle 🔥 Zor Cümleler listesine düşer '+
+    've kapı geçilmiş sayılmaz — geçene kadar tekrar denersin. Geçilen üniteler tekrar takvimine girer (3-7-14-30 gün).</div></div>';
+
+  V.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+/* ---------- Quiz motoru ---------- */
+var QZ = null, OQ = null;
+function startQuiz(i, mode){
+  stopPassage();
+  var qs = (mode === "easy") ? genVocabQuiz(DATA[i], 6) : genHard(DATA[i]);
+  QZ = {unit:i, mode:mode, qs:qs, idx:0, score:0, review:false, wrong:[]};
+  renderQ();
+}
+function startReview(i){
+  stopPassage();
+  QZ = {unit:i, mode:"review", qs:genVocabQuiz(DATA[i], 6), idx:0, score:0, review:true, wrong:[]};
+  renderQ();
+}
+function renderQ(){
+  var q = QZ.qs[QZ.idx], total = QZ.qs.length;
+  var head = '<div class="topbar"><button class="back" onclick="quizExit()">✕ Çık</button>'+
+    '<span class="weektag">'+(QZ.review ? "🔁 Tekrar" : (QZ.mode==="easy"?"🟢 Kolay":"🟠 Zor"))+' · '+esc(DATA[QZ.unit].t)+'</span></div>'+
+    '<div class="qhead"><div class="qprog"><i style="width:'+Math.round(QZ.idx/total*100)+'%"></i></div>'+
+    '<span class="qnum">'+(QZ.idx+1)+' / '+total+'</span></div>';
+
+  if(q.spell){
+    V.innerHTML = head + '<div class="qcard" id="qcard">'+
+      '<div class="qq">✍️ Yazım: kelimeye 5 saniye bak, harflerini sesli söyle, sonra ezberden yaz.</div>'+
+      '<div class="qbig" id="spellShow">'+q.emoji+'<br><b id="spellWord">'+esc(q.word)+'</b><br><span style="font-size:.4em">'+esc(q.tr)+'</span></div>'+
+      '<div class="count" id="spellCount">5</div>'+
+      '<div id="spellZone"></div></div>';
+    sayBtn(q.word);
+    var c = 5;
+    var t = setInterval(function(){
+      c--; var el = document.getElementById("spellCount");
+      if(!el){ clearInterval(t); return; }
+      el.textContent = c;
+      if(c <= 0){
+        clearInterval(t);
+        document.getElementById("spellWord").textContent = "● ● ● ● ●";
+        document.getElementById("spellCount").textContent = "Şimdi yaz:";
+        document.getElementById("spellZone").innerHTML =
+          '<input class="spellin" id="spellIn" autocomplete="off" autocapitalize="off" placeholder="kelimeyi yaz...">'+
+          '<button class="next" style="display:block" onclick="checkSpell()">Kontrol et</button>'+
+          '<div class="fb" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">Devam →</button>';
+        var inp = document.getElementById("spellIn"); if(inp) inp.focus();
+      }
+    }, 1000);
+  } else if(q.order){
+    OQ = {words: shuffle(q.target), picked: []};
+    var body = head + '<div class="qcard"><div class="qq">🧩 Kelimeleri DOĞRU SIRAYLA diz:</div>'+
+      '<div class="prtr" style="margin-top:.3rem">Türkçesi: <b>'+esc(q.tr)+'</b></div>'+
+      '<div class="built" id="built"></div><div class="chips" id="chips"></div>'+
+      '<button class="next" style="display:block;background:#fff;color:var(--teal);border:2px solid var(--teal)" onclick="ordUndo()">↩︎ Son kelimeyi geri al</button>'+
+      '<button class="next" style="display:block" id="ordCheck" onclick="ordCheck()">Kontrol et</button>'+
+      '<div class="fb" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">Devam →</button></div>';
+    V.innerHTML = body;
+    drawOrder();
+  } else {
+    var body2 = head + '<div class="qcard"><div class="qq">'+q.q+
+      ((q.say||q.listen) ? ' <button class="say" onclick="sayBtn(\''+jsq(q.say||q.listen)+'\')">🔊 '+(q.listen?'Tekrar dinle':'')+'</button>' : '')+'</div>'+
+      (q.big ? '<div class="qbig">'+q.big+'</div>' : '')+'<div class="opts">';
+    q.opts.forEach(function(o, k){
+      body2 += '<button class="opt" onclick="answer('+k+', this)">'+esc(o)+'</button>';
+    });
+    body2 += '</div><div class="fb" id="fb"></div><button class="next" id="nextBtn" onclick="nextQ()">Devam →</button></div>';
+    V.innerHTML = body2;
+    if(q.listen) sayBtn(q.listen);
+  }
+  window.scrollTo(0,0);
+}
+function drawOrder(){
+  var b = document.getElementById("built"), c = document.getElementById("chips");
+  if(!b || !c) return;
+  var bh = "";
+  OQ.picked.forEach(function(k){ bh += '<span class="bw">'+esc(OQ.words[k])+'</span>'; });
+  b.innerHTML = bh || '<span style="color:var(--soft)">buraya dizilecek...</span>';
+  var ch = "";
+  OQ.words.forEach(function(word, k){
+    var used = OQ.picked.indexOf(k) >= 0;
+    ch += '<button class="chp" '+(used?'disabled':'')+' onclick="ordPick('+k+')">'+esc(word)+'</button>';
+  });
+  c.innerHTML = ch;
+}
+function ordPick(k){ if(OQ.picked.indexOf(k)<0){ OQ.picked.push(k); drawOrder(); } }
+function ordUndo(){ OQ.picked.pop(); drawOrder(); }
+function ordCheck(){
+  var q = QZ.qs[QZ.idx];
+  var made = OQ.picked.map(function(k){ return OQ.words[k]; }).join(" ");
+  var fb = document.getElementById("fb");
+  document.getElementById("ordCheck").style.display = "none";
+  var chips = document.querySelectorAll(".chp");
+  for(var j=0;j<chips.length;j++) chips[j].disabled = true;
+  if(made === q.target.join(" ")){
+    QZ.score++;
+    fb.className = "fb ok"; fb.textContent = "Mükemmel diziliş! 👏";
+  } else {
+    fb.className = "fb bad"; fb.innerHTML = "Doğrusu: <b>"+esc(q.en)+"</b>";
+    QZ.wrong.push("Cümle dizilişi");
+    addHard(q.en, q.tr, QZ.unit, "s");
+  }
+  speak(q.en);
+  document.getElementById("nextBtn").style.display = "block";
+}
+function answer(k, btn){
+  var q = QZ.qs[QZ.idx];
+  var opts = document.querySelectorAll(".opt");
+  for(var j=0;j<opts.length;j++) opts[j].disabled = true;
+  var fb = document.getElementById("fb");
+  if(k === q.a){
+    QZ.score++;
+    btn.classList.add("right");
+    fb.className = "fb ok"; fb.textContent = "Doğru! 👏";
+  } else {
+    btn.classList.add("wrong");
+    opts[q.a].classList.add("right");
+    fb.className = "fb bad";
+    fb.textContent = "Doğru cevap: " + q.opts[q.a] + (q.topic ? " · Konu: " + q.topic : "");
+    QZ.wrong.push(q.topic || (q.listen ? "Dinleme" : (q.big ? "Kelime" : "Dil bilgisi")));
+  }
+  if(q.sayOpt || q.say || q.listen){ speak(q.say || q.listen || q.opts[q.a]); }
+  document.getElementById("nextBtn").style.display = "block";
+}
+function checkSpell(){
+  var q = QZ.qs[QZ.idx];
+  var inp = document.getElementById("spellIn");
+  var val = (inp.value || "").trim().toLowerCase().replace(/\s+/g," ");
+  var target = q.word.toLowerCase();
+  var fb = document.getElementById("fb");
+  inp.disabled = true;
+  if(val === target){
+    QZ.score++;
+    fb.className = "fb ok"; fb.textContent = "Doğru yazdın! 👏 " + q.word;
+  } else {
+    fb.className = "fb bad"; fb.textContent = "Doğrusu: " + q.word + " (sen: " + (val || "boş") + ")";
+    QZ.wrong.push("Yazım");
+    addHard(q.word, q.tr, QZ.unit, "w");
+  }
+  speak(q.word);
+  document.getElementById("nextBtn").style.display = "block";
+}
+function nextQ(){
+  QZ.idx++;
+  if(QZ.idx < QZ.qs.length) renderQ();
+  else finishQuiz();
+}
+function quizExit(){
+  if(QZ && QZ.review) renderReviewList(); else renderUnit(QZ ? QZ.unit : 0);
+  QZ = null;
+}
+function finishQuiz(){
+  var total = QZ.qs.length, pass = QZ.score >= 5;
+  var i = QZ.unit, mode = QZ.mode;
+  var dh = dueHard().length;
+  var html = '<div class="result'+(pass?'':' fail')+'">'+
+    '<div class="rscore">'+QZ.score+' / '+total+'</div>';
+  if(QZ.review){
+    applyReviewResult(i, pass);
+    html += pass
+      ? '<p><b>Tekrar tamamlandı!</b> Bu ünite hafızanda taze — bir sonraki tekrar daha uzak bir tarihe atıldı.</p>'
+      : '<p>Bu ünite biraz paslanmış — sorun değil. <b>Yarın tekrar</b> karşına gelecek. İstersen üniteye dönüp kelimelere göz at.</p>';
+    html += '<button class="next" onclick="go(\'rev\')">Tekrar listesine dön</button>'+
+            '<button class="alt2" onclick="renderUnit('+i+')">Üniteye göz at</button>';
+  } else if(pass){
+    applyPass(i, mode);
+    if(!state.pron[i]){
+      html += '<p><b>Yazılı test geçildi!</b>'+(mode==="hard" ? " ⭐ Yıldız kazandın." : "")+
+        ' Ama ünite henüz bitmedi — şimdi sıra sesinde: <b>🎤 Konuşma Kapısı</b>. Sonraki ünite ancak ondan sonra açılır.</p>'+
+        '<button class="next" onclick="renderPron('+i+')">🎤 Konuşma Kapısına geç</button>'+
+        '<button class="alt2" onclick="go(\'map\')">Haritaya dön</button>';
+    } else {
+      var hasNext = i + 1 < DATA.length;
+      html += '<p><b>Tebrikler!</b>'+(mode==="hard" ? " ⭐ Yıldız kazandın." : "")+
+        (hasNext ? " Bir sonraki ünitenin kilidi açıldı." : " Kursun sonuna geldin — B2 kapısındasın! 🎉")+'</p>';
+      if(hasNext) html += '<button class="next" onclick="renderUnit('+(i+1)+')">Sonraki üniteye geç →</button>';
+      html += '<button class="alt2" onclick="go(\'map\')">Haritaya dön</button>';
+      if(mode==="easy" && !state.stars[i]) html += '<button class="alt2" onclick="startQuiz('+i+',\'hard\')">⭐ Zor testi de dene</button>';
+    }
+    if(dh) html += '<p style="margin-top:.7rem">🔥 Ayrıca '+dh+' zor cümlen tekrar bekliyor.</p>';
+  } else {
+    var topics = [];
+    QZ.wrong.forEach(function(t){ if(t && topics.indexOf(t)<0) topics.push(t); });
+    html += '<p>Geçmek için 5 doğru gerekiyordu — <b>hiç sorun değil.</b> Anlamadan geçmek yerine geri dönmek, bu kursun ta kendisi.</p>'+
+      (topics.length ? '<p>Dönmen gereken konular: <b>'+topics.join(' · ')+'</b></p>' : '')+
+      '<button class="next" onclick="renderUnit('+i+')">Konuyu tekrar oku</button>'+
+      '<button class="alt2" onclick="startQuiz('+i+',\''+mode+'\')">Testi tekrar dene</button>'+
+      (mode==="hard" ? '<button class="alt2" onclick="startQuiz('+i+',\'easy\')">🟢 Önce kolay testi dene</button>' : '');
+  }
+  html += '</div>';
+  V.innerHTML = html;
+  QZ = null;
+  updateBadge();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 🎤 Konuşma Kapısı ---------- */
+var PR = null;
+function pronSents(i){ return DATA[i].r.s.slice(0,3); }
+function renderPron(i){
+  stopPassage();
+  PR = {u:i, idx:0, att:0, listened:false};
+  drawPron();
+}
+function setManual(v){ state.manual = v; save(); if(PR) drawPron(); }
+function drawPron(){
+  var s = pronSents(PR.u)[PR.idx];
+  var html = '<div class="topbar"><button class="back" onclick="renderUnit('+PR.u+')">✕ Çık</button>'+
+    '<span class="weektag">🎤 Konuşma Kapısı · Cümle '+(PR.idx+1)+' / 3</span></div>'+
+    '<div class="qcard"><div class="qq">Önce dinle, sonra 🎤 ile aynı cümleyi sesli oku:</div>'+
+    '<div class="prbig">'+esc(s[0])+'</div><div class="prtr">'+esc(s[1])+'</div>'+
+    '<div class="rctrl" style="margin-top:.8rem">'+
+    '<button class="rbtn" onclick="pronListen()">🔊 Dinle</button>'+
+    '<button class="rbtn alt" onclick="saySlow(\''+jsq(s[0])+'\')">🐢 Çok yavaş</button></div>';
+  if(srOn()){
+    html += '<button class="mic" onclick="pronRec()">🎤 Bas ve cümleyi sesli oku</button>'+
+      '<div id="pr"></div>'+
+      '<button class="linkbtn" onclick="setManual(true)">Mikrofon çalışmıyor mu? Manuel moda geç</button>';
+  } else {
+    html += '<div class="ptip"><b>Manuel mod:</b> 1) 🔊 ile cümleyi en az bir kez dinle. '+
+      '2) Cümleyi <b>3 kez</b> yüksek sesle, net şekilde oku. 3) Sonra geç. '+
+      'Bu cümle daha sonra 🔥 tekrar listesinde doğrulanacak.</div>'+
+      '<button class="mic" id="manOk" '+(PR.listened?'':'disabled')+' onclick="manualPass()">Dinledim ve 3 kez sesli okudum → Geç</button>'+
+      (SRClass ? '<button class="linkbtn" onclick="setManual(false)">Mikrofonu tekrar dene</button>' : '');
+  }
+  html += '</div>';
+  V.innerHTML = html;
+  window.scrollTo(0,0);
+}
+function pronListen(){
+  PR.listened = true;
+  var m = document.getElementById("manOk"); if(m) m.disabled = false;
+  sayBtn(pronSents(PR.u)[PR.idx][0]);
+}
+function pronRec(){
+  var s = pronSents(PR.u)[PR.idx];
+  var pr = document.getElementById("pr");
+  if(pr) pr.innerHTML = '<div class="heard">🎙️ Dinliyorum... şimdi cümleyi oku.</div>';
+  listenOnce(function(alts){
+    pr = document.getElementById("pr");
+    if(!pr) return;
+    if(!alts){
+      pr.innerHTML = '<div class="fb bad" style="display:block">Ses alınamadı. Mikrofon iznini kontrol et ve tekrar dene — olmuyorsa alttan manuel moda geç.</div>';
+      return;
+    }
+    var best = bestScore(alts, s[0]);
+    var pct = Math.round(best.sc * 100);
+    var html = '<div class="scorebar"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="heard">Duyulan: “'+esc(best.heard)+'” · Benzerlik: %'+pct+'</div>';
+    if(best.sc >= 0.6){
+      html += '<div class="fb ok" style="display:block">Geçtin! 👏 Telaffuzun anlaşılır.</div>'+
+        '<button class="next" style="display:block" onclick="pronNext()">'+(PR.idx<2?'Sonraki cümle →':'Kapıyı bitir →')+'</button>';
+    } else {
+      PR.att++;
+      html += '<div class="fb bad" style="display:block">Henüz olmadı — geçmek için %60 gerekiyor. 🔊 ile tekrar dinle, 🐢 ile parça parça çalış, sonra yeniden dene.</div>';
+      if(PR.att === 3){
+        addHard(s[0], s[1], PR.u, "s");
+        html += '<div class="ptip">Bu cümle 🔥 <b>Zor Cümleler</b> listesine eklendi ve kırmızıyla işaretlendi. '+
+          'Yine de kapıyı geçmek için bu cümleyi doğru okuman gerekiyor — acele etme, kaç deneme istersen.</div>';
+      }
+    }
+    pr.innerHTML = html;
+  });
+}
+function pronNext(){
+  PR.idx++; PR.att = 0; PR.listened = false;
+  if(PR.idx < 3) drawPron();
+  else pronDone();
+}
+function manualPass(){
+  var s = pronSents(PR.u)[PR.idx];
+  addHard(s[0], s[1], PR.u, "s", {red:false, days:2});
+  pronNext();
+}
+function pronDone(){
+  var u = PR.u;
+  state.pron[u] = 1;
+  checkUnlock(u);
+  PR = null;
+  var dh = dueHard().length;
+  var canNext = state.passed[u] && u + 1 < DATA.length;
+  var html = '<div class="result"><div class="rscore">🎤 ✓</div>'+
+    '<p><b>Konuşma Kapısı geçildi!</b> Sesin bu ünitenin cümlelerinde artık evinde.</p>'+
+    (state.passed[u]
+      ? '<p>'+(u+1<DATA.length ? 'Bir sonraki ünitenin kilidi açıldı.' : 'Kursun tamamı bitti — mezunsun! 🎉')+'</p>'
+      : '<p>Şimdi sıra yazılı testte: kolay veya zor testten 5/6 al, ünite tamamlansın.</p>')+
+    (canNext ? '<button class="next" onclick="renderUnit('+(u+1)+')">Sonraki üniteye geç →</button>' : '')+
+    (!state.passed[u] ? '<button class="next" onclick="renderUnit('+u+')">Üniteye dön (test)</button>' : '')+
+    '<button class="alt2" onclick="go(\'map\')">Haritaya dön</button>'+
+    (dh ? '<p style="margin-top:.7rem">🔥 '+dh+' zor cümlen tekrar bekliyor.</p>' : '')+
+    '</div>';
+  V.innerHTML = html;
+  updateBadge();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 🔥 Zor cümle drilli ---------- */
+var HD = null;
+function startHard(k){
+  stopPassage();
+  if(!state.hard[k]) { go("rev"); return; }
+  HD = {k:k, step:0, att:0, listened:false};
+  drawHard();
+}
+function drawHard(){
+  var it = state.hard[HD.k];
+  var stepName = HD.step === 0 ? "1/2 · Sesli oku" : (it.typ === "w" ? "2/2 · Ezberden yaz" : "2/2 · Kelimeleri diz");
+  var html = '<div class="topbar"><button class="back" onclick="go(\'rev\')">✕ Çık</button>'+
+    '<span class="weektag">🔥 Zor Tekrar · '+stepName+'</span></div><div class="qcard">';
+  if(HD.step === 0){
+    html += '<div class="qq">Dinle ve aynı '+(it.typ==="w"?"kelimeyi":"cümleyi")+' sesli oku:</div>'+
+      '<div class="prbig">'+esc(it.en)+'</div><div class="prtr">'+esc(it.tr)+'</div>'+
+      '<div class="rctrl" style="margin-top:.8rem">'+
+      '<button class="rbtn" onclick="hdListen()">🔊 Dinle</button>'+
+      '<button class="rbtn alt" onclick="saySlow(\''+jsq(it.en)+'\')">🐢 Çok yavaş</button></div>';
+    if(srOn()){
+      html += '<button class="mic" onclick="hdRec()">🎤 Bas ve sesli oku</button><div id="pr"></div>'+
+        '<button class="linkbtn" onclick="hdManualSwitch()">Mikrofon çalışmıyor mu? Manuel moda geç</button>';
+    } else {
+      html += '<div class="ptip">Manuel mod: 🔊 ile dinle, sonra <b>3 kez</b> sesli oku ve geç.</div>'+
+        '<button class="mic" id="manOk" '+(HD.listened?'':'disabled')+' onclick="hdStep2()">3 kez sesli okudum → Devam</button>';
+    }
+  } else if(it.typ === "s"){
+    OQ = {words: shuffle(it.en.split(/\s+/)), picked: []};
+    html += '<div class="qq">🧩 Şimdi aynı cümleyi ezberden DİZ:</div>'+
+      '<div class="prtr">Türkçesi: <b>'+esc(it.tr)+'</b></div>'+
+      '<div class="built" id="built"></div><div class="chips" id="chips"></div>'+
+      '<button class="next" style="display:block;background:#fff;color:var(--teal);border:2px solid var(--teal)" onclick="ordUndo()">↩︎ Geri al</button>'+
+      '<button class="next" style="display:block" onclick="hdOrdCheck()">Kontrol et</button><div class="fb" id="fb"></div><div id="hdz"></div>';
+  } else {
+    html += '<div class="qq">✍️ Şimdi aynı kelimeyi ezberden YAZ (dinleyebilirsin):</div>'+
+      '<div class="prtr">Türkçesi: <b>'+esc(it.tr)+'</b> · <button class="say" onclick="sayBtn(\''+jsq(it.en)+'\')">🔊</button></div>'+
+      '<input class="spellin" id="spellIn" autocomplete="off" autocapitalize="off" placeholder="kelimeyi yaz...">'+
+      '<button class="next" style="display:block" onclick="hdSpellCheck()">Kontrol et</button><div class="fb" id="fb"></div><div id="hdz"></div>';
+  }
+  html += '</div>';
+  V.innerHTML = html;
+  window.scrollTo(0,0);
+}
+function hdListen(){
+  HD.listened = true;
+  var m = document.getElementById("manOk"); if(m) m.disabled = false;
+  sayBtn(state.hard[HD.k].en);
+}
+function hdManualSwitch(){ state.manual = true; save(); drawHard(); }
+function hdRec(){
+  var it = state.hard[HD.k];
+  var pr = document.getElementById("pr");
+  if(pr) pr.innerHTML = '<div class="heard">🎙️ Dinliyorum...</div>';
+  listenOnce(function(alts){
+    pr = document.getElementById("pr");
+    if(!pr) return;
+    if(!alts){ pr.innerHTML = '<div class="fb bad" style="display:block">Ses alınamadı — tekrar dene.</div>'; return; }
+    var best = bestScore(alts, it.en), pct = Math.round(best.sc*100);
+    if(best.sc >= 0.6){
+      pr.innerHTML = '<div class="fb ok" style="display:block">Güzel! %'+pct+'</div>'+
+        '<button class="next" style="display:block" onclick="hdStep2()">Devam →</button>';
+    } else {
+      HD.att++;
+      pr.innerHTML = '<div class="scorebar"><i style="width:'+pct+'%"></i></div>'+
+        '<div class="fb bad" style="display:block">%'+pct+' — bir daha dinle ve dene.'+(HD.att>=3?' Bugünlük zorlama istersen: alttan bitir, yarın yine gelir.':'')+'</div>'+
+        (HD.att>=3 ? '<button class="linkbtn" onclick="finishHard(false)">Bugünlük bırak (yarın tekrar sor)</button>' : '');
+    }
+  });
+}
+function hdStep2(){ HD.step = 1; drawHard(); }
+function hdOrdCheck(){
+  var it = state.hard[HD.k];
+  var made = OQ.picked.map(function(k){ return OQ.words[k]; }).join(" ");
+  var fb = document.getElementById("fb");
+  if(made === it.en){
+    fb.className = "fb ok"; fb.textContent = "Doğru diziliş! 👏";
+    document.getElementById("hdz").innerHTML = '<button class="next" style="display:block" onclick="finishHard(true)">Bitir ✓</button>';
+  } else {
+    fb.className = "fb bad"; fb.innerHTML = "Doğrusu: <b>"+esc(it.en)+"</b>";
+    document.getElementById("hdz").innerHTML = '<button class="next" style="display:block" onclick="finishHard(false)">Yarın tekrar →</button>';
+  }
+  speak(it.en);
+}
+function hdSpellCheck(){
+  var it = state.hard[HD.k];
+  var inp = document.getElementById("spellIn");
+  var val = (inp.value||"").trim().toLowerCase().replace(/\s+/g," ");
+  var fb = document.getElementById("fb");
+  inp.disabled = true;
+  if(val === it.en.toLowerCase()){
+    fb.className = "fb ok"; fb.textContent = "Doğru yazdın! 👏";
+    document.getElementById("hdz").innerHTML = '<button class="next" style="display:block" onclick="finishHard(true)">Bitir ✓</button>';
+  } else {
+    fb.className = "fb bad"; fb.textContent = "Doğrusu: " + it.en;
+    document.getElementById("hdz").innerHTML = '<button class="next" style="display:block" onclick="finishHard(false)">Yarın tekrar →</button>';
+  }
+  speak(it.en);
+}
+function finishHard(ok){
+  var it = state.hard[HD.k];
+  if(ok){
+    it.red = false;
+    it.due = Date.now() + HSTAGES[it.s]*DAY;
+    it.s = Math.min(it.s + 1, HSTAGES.length - 1);
+  } else {
+    it.red = true; it.fails++;
+    it.due = Date.now() + 1*DAY;
+  }
+  save(); HD = null;
+  renderReviewList();
+}
+
+/* ---------- 🔁 Tekrar sekmesi ---------- */
+function renderReviewList(){
+  setNav("rev"); updateBadge();
+  var due = dueReviews(), dh = dueHard();
+  var html = '<div class="sec"><h3 style="margin-top:1.2rem">📚 Ünite Tekrarları</h3>';
+  if(!due.length){
+    var future = [];
+    for(var k in state.reviews) if(state.passed[k]) future.push({i:parseInt(k,10), due:state.reviews[k].due});
+    future.sort(function(a,b){return a.due-b.due;});
+    html += '<div class="empty">Bugün ünite tekrarı yok. 🎉<br>'+
+      (future.length ? 'En yakın: <b>'+esc(DATA[future[0].i].t)+'</b> — '+Math.max(1,Math.ceil((future[0].due-Date.now())/DAY))+' gün sonra.'
+                     : 'Bir üniteyi tamamlayınca tekrarları burada belirir.')+'</div>';
+  } else {
+    due.forEach(function(i){
+      html += '<button class="rvcard" onclick="startReview('+i+')"><span style="font-size:1.6em">🔔</span>'+
+        '<span><b>'+esc(DATA[i].t)+'</b><small>'+wkLabel(i)+' · '+DATA[i].l+' · 6 soruluk hızlı tekrar</small></span></button>';
+    });
+  }
+  var totalHard = Object.keys(state.hard).length;
+  html += '<h3 style="margin-top:1.6rem">🔥 Zor Cümleler</h3>';
+  if(!dh.length){
+    html += '<div class="empty">'+(totalHard
+      ? 'Listende <b>'+totalHard+'</b> cümle/kelime var; bugün tekrarı gelen yok. Zamanı gelenler burada belirir.'
+      : 'Liste boş — harika! Konuşma Kapısı\'nda veya testlerde takıldıkların otomatik buraya düşer.')+'</div>';
+  } else {
+    dh.forEach(function(k){
+      var it = state.hard[k];
+      html += '<button class="hitem'+(it.red?' hred':'')+'" onclick="startHard(\''+jsq(k)+'\')">'+
+        '<span style="font-size:1.5em">'+(it.red?'🔴':'🟠')+'</span>'+
+        '<span><b>'+esc(it.en)+'</b><small>'+esc(it.tr)+' · '+(it.typ==="w"?"kelime":"cümle")+' · '+it.fails+' takılma'+(it.red?' · KIRMIZI':'')+'</small></span></button>';
+    });
+  }
+  html += '<div class="note"><h4>Sistem nasıl işler?</h4>Üniteler 3-7-14-30-60 gün aralıklarla döner. '+
+    'Zor cümleler ise iki adımlı çalışılır: <b>sesli oku + diz/yaz</b>. Geçersen aralık uzar (3→7→14→30 gün), '+
+    'geçemezsen 🔴 kırmızı kalır ve YARIN yine karşına çıkar. Kırmızılar sıfırlanana kadar peşini bırakmaz — dostça ama inatçı.</div></div>';
+  V.innerHTML = html;
+  window.scrollTo(0,0);
+}
+
+/* ---------- ℹ️ Rehber ---------- */
+function renderInfo(){
+  setNav("info");
+  V.innerHTML =
+  '<div class="sec"><h3 style="margin-top:1.2rem">ℹ️ Nasıl Çalışır? (9 Aylık Plan)</h3><div class="gbox">'+
+  '<p><b>Hedef:</b> '+DATA.length+' ünite, '+WEEKS.total+' hafta ≈ 9 ay, günde 45 dakika. Kamp ve sınav üniteleri 2 haftalıktır. '+
+  'Haftalık ritim: <b>Pzt-Salı</b> kelimeler + konu anlatımı · <b>Çarşamba</b> dinleme turları + karaoke · '+
+  '<b>Perşembe</b> gölgeleme (sesle birlikte okuma) · <b>Cuma</b> kolay test · <b>Cumartesi</b> zor test ⭐ + 🎤 Konuşma Kapısı · '+
+  '<b>Pazar</b> sadece 🔁 tekrarlar ve 🔥 zor cümleler.</p>'+
+  '<p><b>Ünite nasıl biter?</b> Yazılı test (kolay VEYA zor, 5/6) + 🎤 Konuşma Kapısı. İkisi de bitmeden sonraki ünite açılmaz. '+
+  'Testi geçemezsen sistem hangi konulara döneceğini söyler — o üniteyi aç, anlatımı oku, tekrar dene. Anlamadan ilerlemek yok.</p>'+
+  '<p><b>🎤 Konuşma Kapısı:</b> Metnin ilk 3 cümlesini mikrofonla sesli okursun; benzerlik %60 üstüyse geçersin. '+
+  'İlk kullanımda Safari mikrofon izni ister — <b>İzin Ver</b> de. 3 denemede geçemeyen cümle 🔴 kırmızıyla 🔥 listesine düşer '+
+  'ama kapı, cümleyi doğru okuyana kadar kapalı kalır. Mikrofon hiç çalışmazsa manuel mod vardır: dinle + 3 kez sesli oku + geç '+
+  '(o cümle yine de sonradan doğrulanmak üzere listeye eklenir).</p>'+
+  '<p><b>🔥 Zor Cümleler:</b> Konuşma Kapısı\'nda, dizilişte veya yazımda takıldığın her şey otomatik listeye girer. '+
+  'Zamanı gelince ana ekranda kırmızı hatırlatma çıkar. Çalışma iki adımdır: sesli oku + ezberden diz/yaz. '+
+  'Geçtikçe aralık uzar; geçemedikçe kırmızı kalır ve ertesi gün yine sorar.</p>'+
+  '<p><b>Disleksi araçları:</b> Üstteki <b>Aa↔</b> artık tam \'rahat okuma\' modudur: harf aralığı + kelime aralığı + satır aralığı birlikte açılır. Okuma metinlerinde bir cümleye dokununca <b>odak modu</b> devreye girer: o cümle parlar, diğerleri soluklaşır — satır karıştırmaya karşı dijital cetvel.</p><p><b>Beceri dağılımı:</b> Dinleme = kulak turları + karaoke + testlerdeki 🎧 soruları · Konuşma = gölgeleme + 🎤 kapılar + kamp görevleri · '+
+  'Gramer ve diziliş = konu anlatımları + Cümle Makinesi üniteleri + 🧩 dizme soruları · Yazım = ✍️ Gör-Söyle-Kapat-Yaz.</p>'+
+  '</div>'+
+  '<h3 style="margin-top:1.6rem">🧭 Cümle Dizilişi Rehberi (kopya kâğıdın)</h3><div class="gbox">'+
+  '<p><b>1. İskelet:</b> <span class="oz">KİM</span> + <span class="fi">NE YAPIYOR</span> + <span class="ne">NEYİ</span> — '+
+  '<span class="oz">I</span> <span class="fi">sell</span> <span class="ne">jackets</span>. Türkçenin aksine fiil başa yakındır ve özne ASLA atlanmaz.</p>'+
+  '<p><b>2. Sıfat</b> isimden önce: a <b>red</b> car. <b>3. Sıklık zarfı</b> fiilden önce, be\'den sonra: I <b>always</b> work / I am <b>always</b> tired.</p>'+
+  '<p><b>4. Cümle sonu paketi:</b> NASIL + NEREDE + NE ZAMAN: I worked <b>quickly at the store yesterday</b>.</p>'+
+  '<p><b>5. Soru:</b> yardımcıyı başa at: You are ready → <b>Are</b> you ready? · You work here → <b>Do</b> you work here?</p>'+
+  '<p><b>6. Bağlama:</b> iki cümle + zımba kelime (when, because, so): I stayed home <b>because</b> I was ill. Bağlaç başa gelirse virgül koy.</p>'+
+  '</div>'+
+  '<div class="note"><h4>Gerçekçi beklenti</h4>9 ay, disleksiyle B2 kapısı için sağlıklı ve savunulabilir bir tempodur — ama takvim kutsal değildir. '+
+  'Bir ünite planından uzun sürerse hiçbir şey bozulmaz; kırmızıları temizleyerek ilerle. Tek gerçek kural: sıfır gün olmasın.</div>'+
+  '<button class="alt2" style="width:100%;margin-top:1rem;background:#fff;color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:.8rem;font-weight:800" onclick="resetAll()">İlerlemeyi sıfırla</button></div>';
+  window.scrollTo(0,0);
+}
+function resetAll(){
+  if(confirm("Tüm ilerlemen silinecek. Emin misin?")){
+    state = {open:1, passed:{}, stars:{}, pron:{}, reviews:{}, hard:{},
+             start:Date.now(), slow:false, fsIdx:1, ls:false, manual:false};
+    save(); renderMap(); applySettings();
+  }
+}
+
+/* ---------- Başlat ---------- */
+(function init(){
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+  store.set("__t", 1); store.get("__t", 0);
+  if(!store.ok) document.getElementById("storeWarn").style.display = "block";
+  applySettings();
+  updateBadge();
+  renderMap();
+})();
+</script>
+</body>
+</html>
